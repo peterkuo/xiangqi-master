@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="Xiangqi Master — offline Chinese Chess powered by a Grandmaster-strength Pikafish WASM + CC0 NNUE engine with MultiPV evaluation, endgame setup, and PGN/FEN.">
+  <title>Xiangqi Master</title>
+  <!-- web:head -->
+  <link rel="canonical" href="https://peterkuo.github.io/xiangqi-master/">
+  <link rel="alternate" hreflang="x-default" href="https://peterkuo.github.io/xiangqi-master/">
+  <link rel="alternate" hreflang="en" href="https://peterkuo.github.io/xiangqi-master/?lang=en">
+  <link rel="alternate" hreflang="zh-TW" href="https://peterkuo.github.io/xiangqi-master/?lang=zh-TW">
+  <link rel="alternate" hreflang="zh-CN" href="https://peterkuo.github.io/xiangqi-master/?lang=zh-CN">
+  <link rel="alternate" hreflang="ja" href="https://peterkuo.github.io/xiangqi-master/?lang=ja">
+  <link rel="alternate" hreflang="ko" href="https://peterkuo.github.io/xiangqi-master/?lang=ko">
+  <link rel="alternate" hreflang="es" href="https://peterkuo.github.io/xiangqi-master/?lang=es">
+  <link rel="alternate" hreflang="pt" href="https://peterkuo.github.io/xiangqi-master/?lang=pt">
+  <link rel="alternate" hreflang="fr" href="https://peterkuo.github.io/xiangqi-master/?lang=fr">
+  <link rel="alternate" hreflang="de" href="https://peterkuo.github.io/xiangqi-master/?lang=de">
+  <link rel="alternate" hreflang="it" href="https://peterkuo.github.io/xiangqi-master/?lang=it">
+  <link rel="alternate" hreflang="ru" href="https://peterkuo.github.io/xiangqi-master/?lang=ru">
+  <link rel="alternate" hreflang="tr" href="https://peterkuo.github.io/xiangqi-master/?lang=tr">
+  <link rel="alternate" hreflang="ar" href="https://peterkuo.github.io/xiangqi-master/?lang=ar">
+  <link rel="alternate" hreflang="hi" href="https://peterkuo.github.io/xiangqi-master/?lang=hi">
+  <link rel="alternate" hreflang="bn" href="https://peterkuo.github.io/xiangqi-master/?lang=bn">
+  <link rel="alternate" hreflang="id" href="https://peterkuo.github.io/xiangqi-master/?lang=id">
+  <link rel="alternate" hreflang="vi" href="https://peterkuo.github.io/xiangqi-master/?lang=vi">
+  <link rel="alternate" hreflang="th" href="https://peterkuo.github.io/xiangqi-master/?lang=th">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./config.js"></script>
+  <script defer src="./engine.js"></script>
+  <script defer src="./ai.js"></script>
+  <script defer src="./qr.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="title-group">
+        <strong id="appTitle" data-text="appTitle">Xiangqi Master</strong>
+        <span class="version-line" dir="ltr"><small id="version"></small> <small class="author-tag">by TaiOne</small></span>
+      </div>
+      <div class="top-controls">
+        <select id="levelSelect" aria-label="Difficulty"></select>
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="status-bar" role="status" aria-live="polite">
+      <span id="statusText"></span>
+      <span id="statusMeta" dir="ltr"></span>
+    </div>
+
+    <section class="board-stage" aria-label="Xiangqi Board">
+      <div id="boardWrap" class="board-wrap">
+        <svg id="boardSvg" viewBox="0 0 460 510" role="application" aria-label="Xiangqi board"></svg>
+      </div>
+    </section>
+
+    <nav id="playBar" class="action-bar" aria-label="Game controls">
+      <button id="undoBtn" type="button">
+        <span class="btn-icon" aria-hidden="true">↶</span>
+        <span class="btn-label" data-text="undo">Undo</span>
+      </button>
+      <button id="redoBtn" type="button">
+        <span class="btn-icon" aria-hidden="true">↷</span>
+        <span class="btn-label" data-text="redo">Redo</span>
+      </button>
+      <button id="swapBtn" type="button">
+        <span class="btn-icon" aria-hidden="true">⇅</span>
+        <span class="btn-label" data-text="swap">Swap</span>
+      </button>
+      <button id="evalBtn" type="button" aria-pressed="false">
+        <span class="btn-icon" aria-hidden="true">◎</span>
+        <span class="btn-label" data-text="evaluate">Evaluate</span>
+      </button>
+      <button id="menuBtn" type="button" aria-haspopup="dialog">
+        <span class="btn-icon" aria-hidden="true">☰</span>
+        <span class="btn-label" data-text="gameMenu">Game</span>
+      </button>
+    </nav>
+
+    <section id="setupBar" class="setup-bar" hidden aria-label="Endgame setup">
+      <div class="setup-header">
+        <div class="setup-toggles">
+          <button id="setupSideBtn" type="button" class="pill-btn"></button>
+          <button id="setupTurnBtn" type="button" class="pill-btn"></button>
+          <button id="setupShareBtn" type="button" class="pill-btn" data-text="shareEndgame">Share</button>
+        </div>
+        <span class="setup-hint" id="setupHint" data-text="setupHint">Tap a piece below, then tap the board.</span>
+      </div>
+      <div id="trayBlack" class="piece-tray" aria-label="Black pieces"></div>
+      <div id="trayRed" class="piece-tray" aria-label="Red pieces"></div>
+      <div class="setup-actions">
+        <button id="setupClearBtn" type="button" data-text="setupClear">Kings only</button>
+        <button id="setupResetBtn" type="button" data-text="setupStandard">Standard</button>
+        <button id="setupCancelBtn" type="button" data-text="cancel">Cancel</button>
+        <button id="setupStartBtn" type="button" class="primary-btn" data-text="setupStart">Start</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Help Dialog (R030, R034, R035, R038, R042) -->
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+
+    <section class="help-group">
+      <p id="helpPlay" data-html="helpPlay"></p>
+      <p id="helpTools" data-html="helpTools"></p>
+      <p id="helpLevels" data-html="helpLevels"></p>
+    </section>
+
+    <section class="help-group prefs-box">
+      <h3 data-text="prefsTitle">Preferences</h3>
+      <label class="toggle-row">
+        <span data-text="soundLabel">Wood piece sound</span>
+        <input id="soundToggle" type="checkbox" checked>
+      </label>
+      <div class="pref-row">
+        <span data-text="evalStrengthLabel">Evaluation depth</span>
+        <select id="evalProfileSelect" aria-label="Evaluation depth">
+          <option value="fast" data-text="evalFast">Fast (~0.6s)</option>
+          <option value="deep" data-text="evalDeep">Deep (~2.2s)</option>
+          <option value="ultra" data-text="evalUltra">Maximum (~6.5s)</option>
+        </select>
+      </div>
+      <div class="pref-row">
+        <span data-text="startupModeLabel">Home Screen startup</span>
+        <select id="startupModeSelect" aria-label="Startup mode">
+          <option value="last" data-text="startupLast">Resume last level</option>
+          <option value="fixed" data-text="startupFixed">Fixed level</option>
+        </select>
+      </div>
+      <button id="saveStartupBtn" type="button" class="small-btn" data-text="saveStartupLevel">Set current level as startup</button>
+      <p id="startupStatus" class="inline-status" role="status"></p>
+    </section>
+
+    <section class="help-group">
+      <h3 data-text="shortcutsTitle">Shortcuts &amp; Automation</h3>
+      <p data-html="shortcutsUrlHelp"></p>
+      <div class="btn-row">
+        <button id="copySettingsUrlBtn" type="button" class="small-btn" data-text="copySettingsUrl">Copy current settings URL</button>
+      </div>
+      <p id="copyUrlStatus" class="inline-status" role="status"></p>
+      <p data-html="siriStep1"></p>
+      <p data-html="siriStep2"></p>
+      <p data-html="siriStep3"></p>
+      <p class="muted" data-text="siriLocalNote"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="xiangqi-master.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <a href="./LICENSE" dir="ltr">© 2026 TaiOne · GNU GPL-3.0-or-later (Engine: GPL-3.0 · NNUE: CC0 1.0)</a>
+      <p class="other-apps">
+        <a id="otherApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="otherApps">View more apps by TaiOne ↗</a>
+      </p>
+    </footer>
+  </dialog>
+
+  <!-- Game Menu Dialog (New Game / Endgame / Notation) -->
+  <dialog id="gameDialog" aria-labelledby="gameDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="gameDialogTitle" data-text="gameMenu">Game</h2>
+      <button type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <div class="menu-stack">
+      <div class="newgame-opts">
+        <div class="seg-row">
+          <span data-text="playAsLabel">Play as</span>
+          <div class="seg-group">
+            <button id="optSideRed" type="button" class="seg-btn" aria-pressed="true" data-text="sideRed">Red</button>
+            <button id="optSideBlack" type="button" class="seg-btn" aria-pressed="false" data-text="sideBlack">Black</button>
+          </div>
+        </div>
+        <div class="seg-row">
+          <span data-text="firstMoveLabel">First move</span>
+          <div class="seg-group">
+            <button id="optFirstRed" type="button" class="seg-btn" aria-pressed="true" data-text="redFirst">Red first</button>
+            <button id="optFirstBlack" type="button" class="seg-btn" aria-pressed="false" data-text="blackFirst">Black first</button>
+          </div>
+        </div>
+        <button id="newGameBtn" type="button" class="primary-btn" data-text="newGame">New game</button>
+      </div>
+      <button id="endgameBtn" type="button" class="menu-item">
+        <strong data-text="endgameMode">Endgame setup</strong>
+        <span data-text="endgameDesc">Place pieces freely and play from any position</span>
+      </button>
+      <button id="notationBtn" type="button" class="menu-item">
+        <strong data-text="notationTitle">Save / Load notation</strong>
+        <span data-text="notationDesc">Export or import standard PGN and FEN</span>
+      </button>
+    </div>
+    <div id="newGameConfirm" class="confirm-box" hidden>
+      <p data-text="newGameConfirmText">Start a fresh game and clear the current board?</p>
+      <div class="confirm-actions">
+        <button id="cancelNewGameBtn" type="button" data-text="cancel">Cancel</button>
+        <button id="confirmNewGameBtn" type="button" class="danger-btn" data-text="confirmNewGame">Start new game</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Notation (PGN / FEN) Dialog -->
+  <dialog id="notationDialog" aria-labelledby="notationDialogTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="notationDialogTitle" data-text="notationTitle">Save / Load notation</h2>
+      <button type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <div class="notation-section">
+      <h3 data-text="exportTitle">Export current game</h3>
+      <div id="exportMomentRow" class="seg-row" hidden>
+        <span data-text="exportMomentLabel">Snapshot</span>
+        <div class="seg-group">
+          <button id="momentCurrentBtn" type="button" class="seg-btn" aria-pressed="true" data-text="momentCurrent">Current</button>
+          <button id="momentBeforeAiBtn" type="button" class="seg-btn" aria-pressed="false" data-text="momentBeforeAi">Before AI reply</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="shareEndgameBtn" type="button" class="primary-btn" data-text="shareEndgame">Share endgame</button>
+        <button id="showQrBtn" type="button" data-text="showQr">QR Code</button>
+        <button id="downloadPgnBtn" type="button" data-text="downloadPgn">Download PGN</button>
+        <button id="copyPgnBtn" type="button" data-text="copyPgn">Copy PGN</button>
+        <button id="copyFenBtn" type="button" data-text="copyFen">Copy FEN</button>
+        <button id="copyShareUrlBtn" type="button" data-text="copyEndgameUrl">Copy link</button>
+      </div>
+      <div id="qrPanel" class="qr-panel" hidden>
+        <div id="qrBox" class="qr-box"></div>
+        <p class="muted" data-text="qrCaption">Scan to open this exact position on another phone or tablet.</p>
+      </div>
+      <p id="exportStatus" class="inline-status" role="status"></p>
+    </div>
+    <div class="notation-section">
+      <h3 data-text="importTitle">Import PGN or FEN</h3>
+      <p class="muted" data-text="importHint">Paste a FEN position, Chinese notation, or ICCS coordinates, or open a .pgn / .txt file.</p>
+      <div class="photo-tip">
+        <p class="muted" data-text="photoHelperDesc">Have a photo or screenshot of a board? Copy this prompt to Gemini or ChatGPT, then paste the FEN below and load it into Endgame setup to verify.</p>
+        <button id="copyPhotoPromptBtn" type="button" class="small-btn" data-text="copyPhotoPrompt">Copy photo-to-FEN prompt</button>
+        <p id="photoPromptStatus" class="inline-status" role="status"></p>
+      </div>
+      <textarea id="importInput" rows="5" spellcheck="false" dir="auto"></textarea>
+      <div class="btn-row">
+        <label class="file-btn">
+          <span data-text="loadFile">Open file</span>
+          <input id="importFile" type="file" accept=".pgn,.txt,text/plain" hidden>
+        </label>
+        <button id="importToSetupBtn" type="button" data-text="importToSetup">Edit in endgame setup</button>
+        <button id="applyImportBtn" type="button" class="primary-btn" data-text="importApply">Load</button>
+      </div>
+      <p id="importStatus" class="inline-status" role="status"></p>
+    </div>
+  </dialog>
+
+  <!-- External URL Import Confirmation Dialog -->
+  <dialog id="urlConfirmDialog" aria-labelledby="urlConfirmTitle">
+    <form method="dialog" class="dialog-head">
+      <h2 id="urlConfirmTitle" data-text="urlConfirmTitle">Open shared position?</h2>
+      <button type="submit" class="icon-close" aria-label="Close">×</button>
+    </form>
+    <p id="urlConfirmSummary"></p>
+    <div class="confirm-actions">
+      <button id="urlKeepBtn" type="button" data-text="urlKeepCurrent">Keep current game</button>
+      <button id="urlEditBtn" type="button" data-text="urlEditShared">Edit in setup</button>
+      <button id="urlApplyBtn" type="button" class="primary-btn" data-text="urlLoadShared">Load shared game</button>
+    </div>
+  </dialog>
+
+</body>
+</html>
