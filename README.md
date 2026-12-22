@@ -4,7 +4,7 @@
 
 Grandmaster-strength offline Chinese Chess (Xiangqi) powered by **KuihuaFish** (modified Pikafish compiled to single-threaded WebAssembly + SIMD) with the **CC0 Fairy-Stockfish Xiangqi NNUE** network.
 
-- **6 levels (unified L1–L5 + Level 6 Grandmaster)**: same familiar tiers from Beginner to Master, plus full-strength Level 6 Grandmaster (3000+ ELO).
+- **6 levels (unified L1–L5 + Level 6 Grandmaster)**: same familiar tiers from Beginner to Master, plus full-strength Level 6 Grandmaster benchmarked against the human ceiling (對標人類天花板, 3000+ ELO).
 - **Native MultiPV + WDL evaluation**: streams progressive deep evaluation arrows with calibrated win-rate percentages, plus single-piece `searchmoves` analysis.
 - **Shared calm wood UI**: synced one-way from [xiangqi](../xiangqi) — undo/redo, swap sides, endgame setup, photo-to-FEN helper, PGN/FEN export & import, textbook board PNG sharing, and offline endgame QR codes.
 - **Works 100% offline**: single-threaded WASM (no COOP/COEP headers required) cached via Service Worker, or saved as a single portable HTML file (`Ctrl+S` / `⌘S`, ~7.2 MB with embedded gzipped WASM + CC0 NNUE and full GPL-3.0 license text).
