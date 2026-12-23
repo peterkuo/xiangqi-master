@@ -8,7 +8,7 @@ import { createRequire } from 'node:module';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const sourceApp = resolve(root, '../xiangqi');
 
-const SHARED_FILES = ['engine.js', 'app.js', 'style.css', 'qr.js'];
+const SHARED_FILES = ['engine.js', 'classics.js', 'app.js', 'style.css', 'qr.js', 'pvp.js'];
 
 const MASTER_LOCALE_OVERRIDES = {
   en: {

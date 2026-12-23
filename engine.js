@@ -502,7 +502,7 @@ const XiangqiEngine = (() => {
 
   function extractFenFromText(rawText) {
     if (typeof rawText !== 'string') return null;
-    const match = rawText.match(/([KABRNCPkabrncp1-9]{1,9}(?:\/[KABRNCPkabrncp1-9]{1,9}){9})(?:\s+([wbrWBR]))?(?:\s+-\s+-\s+(\d+)\s+(\d+))?/);
+    const match = rawText.match(/(?:^|[\s`"'(])([KABRNCPkabrncp1-9]{1,9}(?:\/[KABRNCPkabrncp1-9]{1,9}){9})(?:\s+([wbrWBR])(?:\s+-\s+-\s+(\d+)\s+(\d+))?)?(?=$|[\s`"',.)])/);
     if (!match) return null;
     const candidate = `${match[1]} ${(match[2] || 'w').toLowerCase()} - - ${match[3] || '0'} ${match[4] || '1'}`;
     return parseFen(candidate);
@@ -529,7 +529,10 @@ const XiangqiEngine = (() => {
     }
 
     // 1b. If pasted from an AI assistant reply without PGN headers, extract an embedded FEN line
-    if (!/^\s*\[/.test(text)) {
+    // (Skip if the whole text is already a direct FEN attempt that failed parseFen, e.g. invalid turn or 10 columns)
+    const firstTok = text.split(/\s+/)[0] || '';
+    const looksLikeDirectFen = firstTok.split('/').length === 10;
+    if (!/^\s*\[/.test(text) && !looksLikeDirectFen) {
       const embedded = extractFenFromText(text);
       if (embedded) {
         const check = validateSetup(embedded.board, embedded.turn);

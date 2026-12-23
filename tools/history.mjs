@@ -29,6 +29,7 @@ export function fixedHTML(html, version, license) {
   const checked = html
     .replace(/window\.__XIANGQI_MASTER_EMBED__ = [\s\S]*?;\n<\/script>/, '</script>')
     .replace('href="https://peterkuo.github.io/webApps/"', '')
+    .replace(/<script>\n'use strict';\n\n\/\/ Zero-dependency WebRTC P2P[\s\S]*?<\/script>/, '')
     .replace(/fetch\('\.\/vendor\/kuihuafish\/[^']+'\)/g, '');
   if (!/^v\d{3,}$/.test(version) || !html.includes("const RELEASE = '"+version+"';") ||
       !html.includes('<head>') || !html.includes('</body>') ||

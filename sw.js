@@ -2,7 +2,7 @@
 const prefix = 'webapp:' + self.registration.scope + ':';
 const installed = prefix + 'manual';
 const files = [
-  './', './index.html', './style.css', './config.js', './engine.js', './ai.js', './qr.js', './app.js',
+  './', './index.html', './style.css', './config.js', './engine.js', './ai.js', './classics.js', './qr.js', './pvp.js', './app.js',
   './manifest.webmanifest', './version.js', './locales.js', './site.js', './download.js', './versions.js',
   './offline.html', './LICENSE',
   './vendor/kuihuafish/kuihuafish.js', './vendor/kuihuafish/kuihuafish.wasm', './vendor/kuihuafish/xiangqi-net.data',

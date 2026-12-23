@@ -327,8 +327,21 @@ const XiangqiAI = (() => {
     };
   }
 
+  const OPP_MODEL = {
+    1: { depth: 1, k: 5, temp: 260, timeMs: 80 },
+    2: { depth: 3, k: 4, temp: 165, timeMs: 100 },
+    3: { depth: 6, k: 3, temp: 105, timeMs: 120 },
+    4: { depth: 9, k: 2, temp: 60, timeMs: 140 },
+    5: { depth: 13, k: 2, temp: 28, timeMs: 160 }
+  };
+
+  const SELF_DEPTH = { 1: 2, 2: 4, 3: 7, 4: 10, 5: 14, 6: 99 };
+
   async function evaluateMovesAsync(board, side, selectedSq = -1, options = {}) {
     const profile = EVAL_PROFILES[options.profile] || EVAL_PROFILES.deep;
+    const selfLevel = Number.isInteger(options.selfLevel) ? Math.max(1, Math.min(6, options.selfLevel)) : 6;
+    const opponentLevel = Number.isInteger(options.opponentLevel) ? Math.max(1, Math.min(6, options.opponentLevel)) : 6;
+    const targetDepth = Math.min(options.maxDepth || profile.maxDepth, SELF_DEPTH[selfLevel] || 99);
     const allLegal = E.generateLegalMoves(board, side);
     const targets = selectedSq >= 0 ? allLegal.filter(m => m.from === selectedSq) : allLegal;
     if (targets.length === 0) return [];
@@ -356,7 +369,7 @@ const XiangqiAI = (() => {
     await runUciSearch({
       fen,
       multiPv: limit,
-      depth: options.maxDepth || profile.maxDepth,
+      depth: targetDepth,
       timeMs: options.timeMs || profile.timeMs,
       searchMoves,
       signal: options.signal || null,
@@ -386,6 +399,53 @@ const XiangqiAI = (() => {
         latestList = list;
         latestDepth = bestD;
       }
+    }
+    if (opponentLevel < 6 && OPP_MODEL[opponentLevel] && latestList.length > 0) {
+      const opp = OPP_MODEL[opponentLevel];
+      const oppSide = E.opposite(side);
+      const adjusted = [];
+      for (const item of latestList) {
+        if (options.signal && options.signal.aborted) return null;
+        const nextBoard = board.slice();
+        E.applyMoveInPlace(nextBoard, item.move);
+        const oppLegal = E.generateLegalMoves(nextBoard, oppSide);
+        if (oppLegal.length === 0) {
+          adjusted.push({ move: item.move, score: 20000, winPct: 99 });
+          continue;
+        }
+        const afterFen = E.boardToFen(nextBoard, oppSide, 0, 1);
+        const oppPv = new Map();
+        await runUciSearch({
+          fen: afterFen,
+          multiPv: Math.min(opp.k, oppLegal.length),
+          depth: opp.depth,
+          timeMs: opp.timeMs,
+          signal: options.signal || null,
+          onInfo: info => { oppPv.set(info.multipv, info); }
+        });
+        if (options.signal && options.signal.aborted) return null;
+        const vals = [...oppPv.values()].sort((a, b) => b.cp - a.cp);
+        if (vals.length === 0) {
+          adjusted.push(item);
+        } else {
+          const bestOpp = vals[0].cp;
+          if (Math.abs(bestOpp) >= 18000) {
+            const sc = -bestOpp;
+            adjusted.push({ move: item.move, score: sc, winPct: scoreToWinPct(sc, vals[0].mate !== null ? -vals[0].mate : null) });
+          } else {
+            let wSum = 0, sSum = 0;
+            for (const v of vals) {
+              const w = Math.exp((v.cp - bestOpp) / opp.temp);
+              wSum += w;
+              sSum += w * (-v.cp);
+            }
+            const expCp = Math.round(sSum / wSum);
+            adjusted.push({ move: item.move, score: expCp, winPct: scoreToWinPct(expCp) });
+          }
+        }
+      }
+      adjusted.sort((a, b) => b.score - a.score);
+      latestList = adjusted;
     }
     if (onProgress && latestList.length > 0) onProgress(latestList, latestDepth, true);
     return latestList;
