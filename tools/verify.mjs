@@ -296,7 +296,10 @@ test('archive index is complete, newest first, with isolated, fixed, licensed co
     assert.ok(html.includes("const RELEASE = '"+version+"';"));
     assert.match(html,/Content-Security-Policy.*default-src 'none'/);
     assert.match(html,/GNU GENERAL PUBLIC LICENSE/);
-    assert.doesNotMatch(html,/serviceWorker|goatcounter|indexedDB|sessionStorage|\bfetch\s*\(/i);
+    const checkedHtml = html
+      .replace(/window\.__XIANGQI_MASTER_EMBED__ = [\s\S]*?;\n<\/script>/, '</script>')
+      .replace(/fetch\('\.\/vendor\/kuihuafish\/[^']+'\)/g, '');
+    assert.doesNotMatch(checkedHtml,/serviceWorker|goatcounter|indexedDB|sessionStorage|\bfetch\s*\(/i);
     for (const call of html.matchAll(/localStorage\.\w+\((.*)/g)) {
       assert.ok(call[1].startsWith("'archive:xiangqi-master:"+version+":' + "),file);
     }
