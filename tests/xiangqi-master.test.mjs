@@ -5,14 +5,25 @@ import { createRequire } from 'node:module';
 
 const req = createRequire(import.meta.url);
 const E = req('../engine.js');
+globalThis.XiangqiEngine = E;
 const AI = req('../ai.js');
 
-test('KuihuaFish WASM + CC0 NNUE finds strong legal move and MultiPV evaluation', async () => {
+test('L1-L5 inherit calibrated lightweight engine with instant legal moves', async () => {
+  const st = E.parseFen(E.INITIAL_FEN);
+  const legal = E.generateLegalMoves(st.board, 'w');
+  for (const lv of [1, 2, 3, 4, 5]) {
+    const res = await AI.chooseMoveAsync(st.board, 'w', lv, { disableBook: true });
+    assert.ok(res && res.move, 'Level ' + lv + ' should return a move');
+    assert.ok(legal.some(m => m.from === res.move.from && m.to === res.move.to));
+  }
+});
+
+test('KuihuaFish WASM + CC0 NNUE powers Level 6 Grandmaster and MultiPV evaluation', async () => {
   // User screenshot middlegame position where lightweight JS missed deeper tactics
   const fen = '2b1kab2/r1n1a4/3cc3n/p1R1p1p1p/9/2P3P2/P3P3P/C1N1B1C2/4AN1r1/2BAK3R w - - 0 1';
   const st = E.parseFen(fen);
 
-  const res = await AI.chooseMoveAsync(st.board, 'w', 4, { timeMs: 350 });
+  const res = await AI.chooseMoveAsync(st.board, 'w', 6, { timeMs: 350 });
   assert.ok(res && res.move, 'WASM engine should return a move');
   const legal = E.generateLegalMoves(st.board, 'w');
   assert.ok(legal.some(m => m.from === res.move.from && m.to === res.move.to));

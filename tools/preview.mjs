@@ -22,7 +22,7 @@ const host = lanIndex >= 0 && process.argv[lanIndex + 1] ? process.argv[lanIndex
 createServer(async (req, res) => {
   const path = new URL(req.url, 'http://localhost').pathname;
   const file = path === '/' ? 'index.html' : path.slice(1);
-  if (/^(index\.html|offline\.html|versions\.js|history\/(?:index\.json|v\d{3,}\.html)|LICENSE|download\.js|style\.css|config\.js|engine\.js|ai\.js|classics\.js|qr\.js|pvp\.js|app\.js|version\.js|locales\.js|site\.js|sitemap\.xml|sw\.js|manifest\.webmanifest|icons\/app-\d+\.png|vendor\/kuihuafish\/(?:kuihuafish\.js|kuihuafish\.wasm|xiangqi-net\.data))$/.test(file)) {
+  if (/^(index\.html|offline\.html|versions\.js|history\/(?:index\.json|v\d{3,}\.html)|LICENSE|download\.js|style\.css|config\.js|engine\.js|lite-ai\.js|ai\.js|classics\.js|qr\.js|pvp\.js|app\.js|version\.js|locales\.js|site\.js|sitemap\.xml|sw\.js|manifest\.webmanifest|icons\/app-\d+\.png|vendor\/kuihuafish\/(?:kuihuafish\.js|kuihuafish\.wasm|xiangqi-net\.data))$/.test(file)) {
     try {
       const data = await readFile(new URL('../' + file, import.meta.url));
       res.writeHead(200, { 'Content-Type': types[extname(file)] || 'text/plain; charset=utf-8', 'Cache-Control': 'no-cache' });

@@ -57,6 +57,13 @@ export function syncUi() {
     copyFileSync(resolve(sourceApp, rel), resolve(root, rel));
   }
 
+  // Sync calibrated lightweight L1-L5 engine from ../xiangqi/ai.js as lite-ai.js
+  const liteCode = readFileSync(resolve(sourceApp, 'ai.js'), 'utf8')
+    .replaceAll('\r\n', '\n')
+    .replace('const XiangqiAI = (() => {', 'const XiangqiLiteAI = (() => {')
+    .replace('module.exports = XiangqiAI;', 'module.exports = XiangqiLiteAI;');
+  writeFileSync(resolve(root, 'lite-ai.js'), liteCode);
+
   // Sync index.html with Xiangqi Master metadata, URLs, and GPL-3.0 license link
   let html = readFileSync(resolve(sourceApp, 'index.html'), 'utf8').replaceAll('\r\n', '\n');
   html = html
@@ -68,6 +75,7 @@ export function syncUi() {
     .replaceAll('https://peterkuo.github.io/xiangqi/', 'https://peterkuo.github.io/xiangqi-master/')
     .replace('download="xiangqi.html"', 'download="xiangqi-master.html"')
     .replace('data-text="appTitle">Xiangqi</strong>', 'data-text="appTitle">Xiangqi Master</strong>')
+    .replace('  <script defer src="./ai.js"></script>', '  <script defer src="./lite-ai.js"></script>\n  <script defer src="./ai.js"></script>')
     .replace('© 2026 TaiOne · MIT License', '© 2026 TaiOne · GNU GPL-3.0-or-later (Engine: GPL-3.0 · NNUE: CC0 1.0)');
   writeFileSync(resolve(root, 'index.html'), html);
 
@@ -89,7 +97,7 @@ export function syncUi() {
     .split('\nfunction matchLanguage')[1];
   writeFileSync(resolve(root, 'locales.js'), `'use strict';\n\nconst messages = ${JSON.stringify(merged, null, 2)};\n\nfunction matchLanguage${tail}`);
 
-  console.log('Synced UI from ../xiangqi -> xiangqi-master (engine.js, app.js, style.css, qr.js, index.html, locales.js).');
+  console.log('Synced UI from ../xiangqi -> xiangqi-master (engine.js, lite-ai.js, app.js, style.css, qr.js, index.html, locales.js).');
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) syncUi();

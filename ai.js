@@ -6,14 +6,17 @@
 
 const XiangqiAI = (() => {
   const E = typeof XiangqiEngine !== 'undefined' ? XiangqiEngine : require('./engine.js');
+  const LiteAI = typeof XiangqiLiteAI !== 'undefined' ? XiangqiLiteAI : require('./lite-ai.js');
 
+  // L1-L5 inherit calibrated lightweight JS engine (instant, zero WASM cold-start, verified monotonic ladder);
+  // L6 (Grandmaster) and Evaluate run full-strength KuihuaFish WASM + CC0 NNUE.
   const LEVELS = {
-    1: { depth: 1, timeMs: 100, multiPv: 5, pickPool: 4 },
-    2: { depth: 3, timeMs: 180, multiPv: 3, pickPool: 2 },
-    3: { depth: 6, timeMs: 360, multiPv: 1, pickPool: 1 },
-    4: { depth: 9, timeMs: 680, multiPv: 1, pickPool: 1 },
-    5: { depth: 13, timeMs: 1250, multiPv: 1, pickPool: 1 },
-    6: { depth: 0, timeMs: 2200, multiPv: 1, pickPool: 1 } // Full Grandmaster strength
+    1: { engine: 'lite', ...LiteAI.LEVELS[1] },
+    2: { engine: 'lite', ...LiteAI.LEVELS[2] },
+    3: { engine: 'lite', ...LiteAI.LEVELS[3] },
+    4: { engine: 'lite', ...LiteAI.LEVELS[4] },
+    5: { engine: 'lite', ...LiteAI.LEVELS[5] },
+    6: { engine: 'wasm', depth: 0, timeMs: 2200, multiPv: 1, pickPool: 1 } // Full Grandmaster strength
   };
 
   const EVAL_PROFILES = {
@@ -284,7 +287,13 @@ const XiangqiAI = (() => {
   }
 
   async function chooseMoveAsync(board, side, level = 4, options = {}) {
-    const cfg = LEVELS[level] || LEVELS[4];
+    const lv = Math.max(1, Math.min(6, Number(level) || 4));
+    // L1-L5 delegate to calibrated lightweight JS engine (instant, zero WASM cold-start)
+    if (lv <= 5 && !options.forceWasm) {
+      return LiteAI.chooseMoveAsync(board, side, lv, options);
+    }
+
+    const cfg = LEVELS[6];
     const start = Date.now();
     const legal = E.generateLegalMoves(board, side);
     if (legal.length === 0) return null;
