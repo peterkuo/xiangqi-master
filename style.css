@@ -5,10 +5,12 @@
   --btn: #e7e2d5;
   --btn-active: #dcd5c4;
   --ink: #2c2a26;
-  --muted: #6c655a;
+  --muted: #5f584d;
   --line: #d6cfc0;
   --accent: #3d5a4c;
   --accent-ink: #ffffff;
+  --radius: 12px;
+  --tap-min: 44px;
   --red: #b52b27;
   --black-piece: #222528;
   --wood-light: #ebd8b0;
@@ -67,7 +69,7 @@ main {
 }
 
 .topbar button, .topbar select {
-  min-height: 36px;
+  min-height: var(--tap-min);
   padding: 4px 8px;
 }
 
@@ -134,8 +136,8 @@ main {
 }
 
 button, select, #offline, .file-btn {
-  min-width: 40px;
-  min-height: 40px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   font: inherit;
   border: 0;
   border-radius: 10px;
@@ -149,6 +151,7 @@ button, select, #offline, .file-btn {
   align-items: center;
   justify-content: center;
   gap: 4px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
 }
 
 select {
@@ -163,6 +166,24 @@ select {
 
 button:active, .file-btn:active {
   background: var(--btn-active);
+}
+
+@media (hover: hover) {
+  button:not(:disabled):not(.primary-btn):not(.danger-btn):not([aria-pressed="true"]):not(.active):hover,
+  .file-btn:hover,
+  #offline:hover {
+    background: var(--btn-active);
+  }
+  .action-bar button:not(:disabled):not([aria-pressed="true"]):hover,
+  .study-controls button:not(:disabled):not([aria-pressed="true"]):hover,
+  .menu-item:hover,
+  .study-item:hover,
+  .move-chip:not(.active):hover {
+    border-color: var(--accent);
+  }
+  .primary-btn:not(:disabled):hover {
+    filter: brightness(1.06);
+  }
 }
 
 button:disabled {
@@ -595,8 +616,8 @@ h3 { margin: 0.9rem 0 0.35rem; font-size: 0.96rem; }
 p { margin: 0.35rem 0; }
 
 .icon-close {
-  width: 40px;
-  height: 40px;
+  width: var(--tap-min);
+  height: var(--tap-min);
   font-size: 1.3rem;
   padding: 0;
 }
@@ -812,6 +833,12 @@ p { margin: 0.35rem 0; }
   text-align: center;
   pointer-events: none;
   z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.22s ease;
+}
+
+.app-toast.is-fading {
+  opacity: 0;
 }
 
 .app-toast.anchored {
@@ -820,6 +847,49 @@ p { margin: 0.35rem 0; }
 
 .app-toast:not(:popover-open):not(.is-open) {
   display: none;
+}
+
+/* Global error recovery banner (hidden during normal play) */
+.app-error-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  z-index: 9998;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--red);
+  color: var(--ink);
+  box-shadow: 0 8px 24px rgba(34, 28, 18, 0.2);
+  font-size: 0.84rem;
+  line-height: 1.35;
+}
+
+.app-error-bar .app-error-msg {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.app-error-bar .app-error-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.app-error-bar button {
+  min-height: 36px;
+  min-width: 36px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
 }
 
 /* Copy fallback visible bar */
@@ -846,8 +916,8 @@ p { margin: 0.35rem 0; }
 }
 
 #quickShareBtn {
-  min-width: 36px;
-  min-height: 36px;
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
   padding: 0;
   border-radius: 10px;
   font-weight: 700;
@@ -1206,8 +1276,8 @@ pre {
   main {
     width: 100%;
     height: 100%;
-    max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(10px, env(safe-area-inset-bottom))) * 0.902 + 19rem));
-    grid-template-columns: minmax(0, 1fr) 17rem;
+    max-width: min(100%, calc((100dvh - env(safe-area-inset-top, 0px) - var(--top-gap) - max(10px, env(safe-area-inset-bottom))) * 0.902 + 20.5rem));
+    grid-template-columns: minmax(0, 1fr) 18.5rem;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     column-gap: 18px;
     row-gap: 6px;
@@ -1424,8 +1494,8 @@ pre {
   justify-content: space-between;
   gap: 8px;
   padding: 8px 12px;
-  border-radius: 12px;
-  background: var(--panel);
+  border-radius: var(--radius);
+  background: var(--surface);
   border: 2px solid var(--accent);
   font-size: 0.84rem;
   margin-bottom: 4px;
@@ -1479,7 +1549,7 @@ pre {
   padding: 6px 8px;
   border-radius: 8px;
   border: 1px solid var(--line);
-  background: var(--panel);
+  background: var(--surface);
   color: var(--ink);
 }
 
@@ -1499,4 +1569,13 @@ pre {
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

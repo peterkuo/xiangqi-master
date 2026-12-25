@@ -19,6 +19,7 @@
   const LANG_KEY = CFG.id + '.language';
   const STATE_KEY = CFG.id + '.state';
   const PREFS_KEY = CFG.id + '.prefs';
+  const STORAGE_SCHEMA = 1;
 
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const PAD_X = 34;
@@ -57,7 +58,7 @@
   const prefs = { sound: true, startupMode: 'last', fixedLevel: CFG.defaultLevel, evalProfile: 'deep', evalSelf: MAX_LEVEL, evalOpponent: 'auto' };
   try {
     const saved = JSON.parse(localStorage.getItem(PREFS_KEY) || 'null');
-    if (saved && typeof saved === 'object') {
+    if (saved && typeof saved === 'object' && (saved.schemaVersion === undefined || Number.isInteger(saved.schemaVersion))) {
       if (typeof saved.sound === 'boolean') prefs.sound = saved.sound;
       if (saved.startupMode === 'fixed' || saved.startupMode === 'last') prefs.startupMode = saved.startupMode;
       if (Number.isInteger(saved.fixedLevel) && saved.fixedLevel >= 1 && saved.fixedLevel <= MAX_LEVEL) {
@@ -76,7 +77,7 @@
   } catch {}
 
   function savePrefs() {
-    try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch {}
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify({ schemaVersion: STORAGE_SCHEMA, ...prefs })); } catch {}
   }
 
   function effectiveEvalOpponent() {
@@ -260,6 +261,7 @@
     if (pvpMode !== 'ai') return;
     try {
       localStorage.setItem(STATE_KEY, JSON.stringify({
+        schemaVersion: STORAGE_SCHEMA,
         startFen, moves, cursor, playerSide, level
       }));
     } catch {}
@@ -269,6 +271,7 @@
     try {
       const raw = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
       if (!raw || typeof raw !== 'object') return false;
+      if (raw.schemaVersion !== undefined && !Number.isInteger(raw.schemaVersion)) return false;
       if (typeof raw.startFen === 'string' && E.parseFen(raw.startFen)) startFen = raw.startFen;
       if (Array.isArray(raw.moves)) moves = raw.moves.filter(m => typeof m === 'string');
       if (Number.isInteger(raw.cursor)) cursor = Math.max(0, Math.min(moves.length, raw.cursor));
@@ -2513,6 +2516,7 @@
   }
 
   let toastTimer = null;
+  let toastFadeTimer = null;
   let lastActionEl = null;
   document.addEventListener('click', ev => {
     const btn = ev.target && ev.target.closest ? ev.target.closest('button, a, label') : null;
@@ -2524,7 +2528,9 @@
     const toast = el('appToast');
     if (!toast) return;
     toast.textContent = `✓ ${msg}`;
-    if (toastTimer) clearTimeout(toastTimer);
+    if (toastTimer) { clearTimeout(toastTimer); toastTimer = null; }
+    if (toastFadeTimer) { clearTimeout(toastFadeTimer); toastFadeTimer = null; }
+    toast.classList.remove('is-fading');
     if (typeof toast.showPopover === 'function') {
       try {
         if (toast.matches(':popover-open')) toast.hidePopover();
@@ -2560,13 +2566,17 @@
       toast.style.top = '';
       toast.style.bottom = '';
     }
+    toastFadeTimer = setTimeout(() => {
+      toast.classList.add('is-fading');
+      toastFadeTimer = null;
+    }, 1580);
     toastTimer = setTimeout(() => {
       if (typeof toast.hidePopover === 'function') {
         try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
       }
-      toast.classList.remove('is-open');
+      toast.classList.remove('is-open', 'is-fading');
       toastTimer = null;
-    }, 2600);
+    }, 1800);
   }
 
   function tryCopySync(str) {
@@ -3922,6 +3932,98 @@
       pvpSession.send({ type: 'res_' + req.type, reqId: req.id, ok: false });
     };
   }
+
+  // --- Global Keyboard Shortcuts (? opens Help, Esc closes topmost dialog) ---
+  document.addEventListener('keydown', ev => {
+    if (ev.defaultPrevented) return;
+    if (ev.key === 'Escape') {
+      const openDialogs = document.querySelectorAll('dialog[open]');
+      if (openDialogs.length) {
+        const top = openDialogs[openDialogs.length - 1];
+        if (typeof top.close === 'function') {
+          ev.preventDefault();
+          top.close();
+        }
+      }
+      return;
+    }
+    if (ev.ctrlKey || ev.metaKey || ev.altKey) return;
+    if (document.querySelector('dialog[open]')) return;
+    const tag = ev.target && ev.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (ev.target && ev.target.isContentEditable)) return;
+    if (ev.key === '?') {
+      ev.preventDefault();
+      if (el('help')) el('help').click();
+    }
+  });
+
+  // --- Global Error Escape Hatch ---
+  const ERROR_LABELS = {
+    en: ['Something unexpected happened.', 'Reset settings', 'Reload'],
+    'zh-TW': ['發生未預期的錯誤，您可以重設設定或重新載入。', '重設設定', '重新載入'],
+    'zh-CN': ['发生未预期的错误，您可以重设设置或重新载入。', '重设设置', '重新载入'],
+    ja: ['予期しないエラーが発生しました。', '設定をリセット', '再読み込み'],
+    ko: ['예기치 않은 오류가 발생했습니다.', '설정 초기화', '새로고침'],
+    es: ['Ocurrió un error inesperado.', 'Restablecer', 'Recargar'],
+    pt: ['Ocorreu um erro inesperado.', 'Redefinir', 'Recarregar'],
+    fr: ['Une erreur inattendue est survenue.', 'Réinitialiser', 'Recharger'],
+    de: ['Ein unerwarteter Fehler ist aufgetreten.', 'Zurücksetzen', 'Neu laden'],
+    it: ['Si è verificato un errore imprevisto.', 'Reimposta', 'Ricarica'],
+    ru: ['Произошла непредвиденная ошибка.', 'Сбросить', 'Обновить'],
+    tr: ['Beklenmeyen bir hata oluştu.', 'Ayarları sıfırla', 'Yenile'],
+    ar: ['حدث خطأ غير متوقع.', 'إعادة ضبط', 'إعادة تحميل'],
+    hi: ['एक अप्रत्याशित त्रुटि हुई।', 'रीसेट करें', 'पुनः लोड'],
+    bn: ['একটি অপ্রত্যাশিত ত্রুটি ঘটেছে।', 'রিসেট করুন', 'রিলোড'],
+    id: ['Terjadi kesalahan yang tidak terduga.', 'Reset pengaturan', 'Muat ulang'],
+    vi: ['Đã xảy ra lỗi ngoài ý muốn.', 'Đặt lại cài đặt', 'Tải lại'],
+    th: ['เกิดข้อผิดพลาดที่ไม่คาดคิด', 'รีเซ็ตการตั้งค่า', 'โหลดใหม่']
+  };
+  let errorBarEl = null;
+  function showGlobalErrorBanner(reason) {
+    const text = String(reason && (reason.message || reason) || '');
+    if (/ResizeObserver loop|AbortError/i.test(text)) return;
+    if (typeof document === 'undefined' || !document.body) return;
+    if (errorBarEl) { errorBarEl.hidden = false; return; }
+    const lang = (typeof currentLang === 'function' ? currentLang() : 'en') || 'en';
+    const [msg, resetLbl, reloadLbl] = ERROR_LABELS[lang] || ERROR_LABELS.en;
+    const bar = document.createElement('div');
+    bar.className = 'app-error-bar';
+    bar.setAttribute('role', 'alert');
+    const msgEl = document.createElement('span');
+    msgEl.className = 'app-error-msg';
+    msgEl.textContent = msg;
+    const actions = document.createElement('div');
+    actions.className = 'app-error-actions';
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.textContent = resetLbl;
+    resetBtn.onclick = () => {
+      try { localStorage.removeItem(STATE_KEY); } catch {}
+      try { localStorage.removeItem(PREFS_KEY); } catch {}
+      try { localStorage.removeItem(LANG_KEY); } catch {}
+      history.go(0);
+    };
+    const reloadBtn = document.createElement('button');
+    reloadBtn.type = 'button';
+    reloadBtn.className = 'primary-btn';
+    reloadBtn.textContent = reloadLbl;
+    reloadBtn.onclick = () => { history.go(0); };
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', 'Close');
+    closeBtn.textContent = '×';
+    closeBtn.onclick = () => { bar.hidden = true; };
+    actions.append(resetBtn, reloadBtn, closeBtn);
+    bar.append(msgEl, actions);
+    document.body.appendChild(bar);
+    errorBarEl = bar;
+  }
+  window.addEventListener('error', ev => {
+    if (ev && ev.message) showGlobalErrorBanner(ev.error || ev.message);
+  });
+  window.addEventListener('unhandledrejection', ev => {
+    if (ev && ev.reason) showGlobalErrorBanner(ev.reason);
+  });
 
   // --- Boot ---
   loadState();
