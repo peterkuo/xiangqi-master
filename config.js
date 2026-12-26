@@ -7,5 +7,5 @@ const XiangqiConfig = {
   shortUrlLabel: 'peterkuo.github.io/xiangqi-master',
   downloadPrefix: 'xiangqi-master',
   levels: [1, 2, 3, 4, 5, 6],
-  defaultLevel: 4
+  defaultLevel: 2
 };

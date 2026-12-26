@@ -44,4 +44,9 @@
 
 ## 📥 第四層：近期討論收件區（待壓縮）
 
+- `2026-12-26`｜**R106 全面體檢修繕（v006）**：
+  - 預設難度由 Lv.4 下調為新手友善 Lv.2（`config.js` `defaultLevel: 2`，保留 `localStorage` 記憶）；
+  - 猜招新增防洩題鎖定（`studyEvalPausedByGuess` 暫停並隱藏 AI 評估與 `#statusMeta` 勝率、鎖定 `#studyEvalBtn`，於退出猜招／從這步開打／換局時自動恢復）與兩段式「💡 提示」（起點虛線圈 `origin` → 正解虛線箭頭 `arrow`，另計 `studyGuessHints` 不灌水純命中率）；
+  - 核對 `classics.js` 全 100 局（古譜佈局／開局／飛刀／殺法／排局殘局）皆為 100% 合法步且無中局截斷之真實對局；
+  - 移除 `3000+ ELO` 與其餘 15 語系殘留英文舊句，全 18 語系＋`README.md` 統一改以誠實 Pikafish WASM + CC0 NNUE 全力模式與裝置 CPU／WASM SIMD／時間變因表述。
 - `2026-12-25`｜已封存 `v003`（`ad6fe6a`）至 `history/v003.html`，並發布 `v004`（R2 規範升級、UI/WCAG AA 打磨、CI 與煙霧測試全綠）。

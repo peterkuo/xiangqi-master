@@ -2,11 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { runInNewContext } from 'node:vm';
 
 const req = createRequire(import.meta.url);
 const E = req('../engine.js');
 globalThis.XiangqiEngine = E;
 const AI = req('../ai.js');
+const { messages } = req('../locales.js');
 
 test('L1-L5 inherit calibrated lightweight engine with instant legal moves', async () => {
   const st = E.parseFen(E.INITIAL_FEN);
@@ -56,4 +58,70 @@ test('offline.html embeds GPL-3.0 license and gzipped WASM + CC0 NNUE', () => {
   assert.ok(html.includes('GNU GENERAL PUBLIC LICENSE'));
   assert.ok(html.includes('window.__XIANGQI_MASTER_EMBED__'));
   assert.ok(html.length > 5_000_000 && html.length < 10_000_000, 'Expected ~7MB portable offline HTML');
+});
+
+test('R106 (5): default difficulty is beginner-friendly Lv.2 while preserving saved selection', () => {
+  const cfgCtx = {};
+  runInNewContext(readFileSync('config.js', 'utf8') + '\nthis.XiangqiConfig = XiangqiConfig;', cfgCtx);
+  assert.equal(cfgCtx.XiangqiConfig.defaultLevel, 2);
+  const appSrc = readFileSync('app.js', 'utf8');
+  assert.match(appSrc, /defaultLevel:\s*2/);
+  assert.match(appSrc, /let level = CFG\.defaultLevel;/);
+  assert.match(appSrc, /if \(Number\.isInteger\(raw\.level\) && raw\.level >= 1 && raw\.level <= MAX_LEVEL\) \{\s*level = raw\.level;/);
+});
+
+test('R106 (2): all 100 classics have 100% legal moves and tactics terminate in Red win', () => {
+  const ctx = { XiangqiEngine: E };
+  runInNewContext(readFileSync('classics.js', 'utf8') + '\nthis.XiangqiClassics = XiangqiClassics;', ctx);
+  const games = ctx.XiangqiClassics.GAMES;
+  assert.equal(games.length, 100);
+  for (const g of games) {
+    const start = E.parseFen(g.fen || E.INITIAL_FEN);
+    assert.ok(start, g.id + ' valid FEN');
+    const board = start.board.slice();
+    let turn = start.turn;
+    for (let i = 0; i < g.moves.length; i++) {
+      const m = E.ucciToMove(board, turn, g.moves[i]);
+      assert.ok(m, `${g.id} move #${i} (${g.moves[i]}) must be legal`);
+      E.applyMoveInPlace(board, m);
+      turn = E.opposite(turn);
+    }
+    if (g.cat === 'tactics') {
+      const status = E.getGameStatus(board, turn, 0, []);
+      assert.equal(status.over, true, `${g.id} tactic must terminate`);
+      assert.equal(status.winner, 'w', `${g.id} tactic must end in Red win`);
+    }
+  }
+});
+
+test('R106 (3)+(4): honest Pikafish WASM NNUE claims across all 18 languages & README, zero ELO/Pure-JS remnants', () => {
+  const readme = readFileSync('README.md', 'utf8');
+  assert.doesNotMatch(readme, /\bELO\b|3000\+|Pure[-\s]?JS/i);
+  assert.match(readme, /Pikafish WASM \+ CC0 NNUE/);
+
+  assert.equal(Object.keys(messages).length, 18);
+  for (const [lang, t] of Object.entries(messages)) {
+    for (const [k, v] of Object.entries(t)) {
+      const s = String(v);
+      assert.doesNotMatch(s, /\bELO\b|3000|Pure[-\s]?JS|adapts to your device speed/i, `${lang}.${k} contains banned claim`);
+    }
+    assert.match(t.helpLevels, /Pikafish/i, `${lang}.helpLevels should mention Pikafish`);
+    assert.match(t.helpLevels, /WASM/i, `${lang}.helpLevels should mention WASM`);
+    assert.match(t.helpLevels, /NNUE/i, `${lang}.helpLevels should mention NNUE`);
+    for (const reqKey of ['studyGuessHint', 'studyGuessHint1', 'studyGuessHint2', 'studyGuessHitHinted', 'studyGuessDoneHints', 'studyGuessHintsSuffix']) {
+      assert.ok(t[reqKey]?.trim(), `${lang}.${reqKey} missing`);
+    }
+  }
+});
+
+test('R106 (1): guess mode anti-spoiler guards and two-stage hint markup/wiring exist', () => {
+  const html = readFileSync('index.html', 'utf8');
+  const appSrc = readFileSync('app.js', 'utf8');
+  assert.match(html, /id="studyGuessBtn"[\s\S]*?id="studyGuessHintBtn"[^>]*hidden[^>]*data-text="studyGuessHint"/);
+  assert.match(appSrc, /studyEvalPausedByGuess/);
+  assert.match(appSrc, /studyGuessHintStage/);
+  assert.match(appSrc, /studyGuessHintUsedThisPly/);
+  assert.match(appSrc, /el\('studyEvalBtn'\)\.disabled = studyGuessMode;/);
+  assert.match(appSrc, /'data-hint-stage': 'origin'/);
+  assert.match(appSrc, /'data-hint-stage': 'arrow'/);
 });

@@ -79,7 +79,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 Grandmaster WASM Levels:</strong> Same 5 familiar tiers from Beginner to Master, plus Level 6 full-strength Grandmaster benchmarked against the human ceiling (3000+ ELO), powered by KuihuaFish (Pikafish + CC0 NNUE) in WebAssembly with native MultiPV WDL evaluation.<br><strong>License note:</strong> Unlike other MIT-licensed TaiOne apps, this edition is licensed under <strong>GNU GPL-3.0-or-later</strong> (bundled NNUE weights: CC0 1.0 Public Domain). For an MIT-licensed edition, use lightweight Xiangqi.",
+    "helpLevels": "<strong>6 Grandmaster WASM Levels:</strong> Calibrated tiers from Beginner to Master (L1–L5), plus Level 6 full-strength Pikafish WASM + CC0 NNUE mode (KuihuaFish in a background Web Worker, with native MultiPV WDL evaluation). Actual search depth and playing strength vary with device CPU speed, WebAssembly SIMD support, and thinking time.<br><strong>License note:</strong> Unlike other MIT-licensed TaiOne apps, this edition is licensed under <strong>GNU GPL-3.0-or-later</strong> (bundled NNUE weights: CC0 1.0 Public Domain). For an MIT-licensed edition, use lightweight Xiangqi.",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -307,7 +307,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 Hint",
+    "studyGuessHint1": "Hint 1: Origin piece highlighted (pure {hits}/{tries} · {hints} hints)",
+    "studyGuessHint2": "Hint 2: Correct move shown (pure {hits}/{tries} · {hints} hints)",
+    "studyGuessHitHinted": "Played {move} with hint (pure {hits}/{tries} · {hints} hints)",
+    "studyGuessDoneHints": "Study complete! Pure accuracy: {hits}/{tries} ({pct}%) · {hints} hints",
+    "studyGuessHintsSuffix": " · {hints} hints"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -387,7 +393,7 @@ const messages = {
     "urlConfirmEndgame": "此網址將進入殘局擺盤模式。",
     "helpPlay": "<strong>基本走法：</strong>點一下己方棋子拿起，再點提示圓點落子。採用完整中國象棋規則（別馬腿、塞象眼、王見王、將死與困斃）。",
     "helpTools": "<strong>操作按鈕：</strong><strong>悔棋</strong>與<strong>前進</strong>可連續退回或重現；<strong>換手</strong>會翻轉棋盤並交換紅黑；<strong>評估</strong>會以箭頭與勝率 % 顯示前幾好步（先點單顆棋子則只評估該子）；<strong>棋局</strong>內含重開、擺殘局與存讀棋譜。",
-    "helpLevels": "<strong>六級特級大師 WASM 引擎：</strong>前五級沿用與輕量版一致的階梯名稱（初學入門～省市強豪），第 6 級解鎖全火力「特級大師」，<strong>對標人類天花板</strong>（3000+ ELO）。內建 KuihuaFish（Pikafish 改良版 + CC0 NNUE 神經網路），於背景 Web Worker 運算不卡畫面，評估採原生 MultiPV 與校準勝率。<br><strong>授權特別說明：</strong>與 TaiOne 其他 MIT 授權專案不同，本特級大師版因內建 Pikafish 衍生 WASM 引擎，整體採用 <strong>GNU GPL-3.0-or-later</strong> 授權（隨附 NNUE 權重為 CC0 1.0 公眾領域）。若需 MIT 授權版本，請改用輕量版「象棋」。",
+    "helpLevels": "<strong>六級特級大師 WASM 引擎：</strong>前五級（L1–L5）採經校準的階梯難度（初學入門～省市強豪），第 6 級解鎖全火力 Pikafish WASM＋CC0 NNUE 模式（內建 KuihuaFish 單執行緒引擎於背景 Web Worker 運算，評估採原生 MultiPV 與校準勝率）。實際搜尋深度與棋力表現會依裝置 CPU 效能、瀏覽器 WASM SIMD 支援與思考時間設定而異。<br><strong>授權特別說明：</strong>與 TaiOne 其他 MIT 授權專案不同，本特級大師版因內建 Pikafish 衍生 WASM 引擎，整體採用 <strong>GNU GPL-3.0-or-later</strong> 授權（隨附 NNUE 權重為 CC0 1.0 公眾領域）。若需 MIT 授權版本，請改用輕量版「象棋」。",
     "prefsTitle": "偏好設定",
     "soundLabel": "木頭落子音效",
     "startupModeLabel": "下次開啟預設難度",
@@ -615,7 +621,13 @@ const messages = {
     "pvpStartStandard": "標準開局",
     "pvpStartCurrent": "沿用目前盤面",
     "pvpStartFen": "貼上 FEN 殘局",
-    "shareExportTitle": "分享與匯出"
+    "shareExportTitle": "分享與匯出",
+    "studyGuessHint": "💡 提示",
+    "studyGuessHint1": "第 1 段提示：已標示起點棋子（純命中 {hits}/{tries} · 提示 {hints} 次）",
+    "studyGuessHint2": "第 2 段提示：已顯示正解箭頭（純命中 {hits}/{tries} · 提示 {hints} 次）",
+    "studyGuessHitHinted": "已依提示走對 {move}（純命中 {hits}/{tries} · 提示 {hints} 次）",
+    "studyGuessDoneHints": "猜招完成！純命中 {hits}/{tries}（{pct}%）· 提示 {hints} 次",
+    "studyGuessHintsSuffix": " · 提示 {hints} 次"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -695,7 +707,7 @@ const messages = {
     "urlConfirmEndgame": "此链接将进入残局摆盘模式。",
     "helpPlay": "<strong>基本走法：</strong>点一下己方棋子拿起，再点提示圆点落子。采用完整中国象棋规则（蹩马腿、塞象眼、将帅对面、将死与困毙）。",
     "helpTools": "<strong>操作按钮：</strong><strong>悔棋</strong>与<strong>前进</strong>可连续退回或重现；<strong>换手</strong>会翻转棋盘并交换红黑；<strong>评估</strong>会用箭头和胜率 % 显示推荐着法（先点单颗棋子则只评估该子）；<strong>棋局</strong>内含重开、摆残局与存读棋谱。",
-    "helpLevels": "<strong>六级特级大师 WASM 引擎：</strong>前五级沿用与轻量版一致的阶梯名称（初学入门～省市强豪），第 6 级解锁全火力“特级大师”，<strong>对标人类天花板</strong>（3000+ ELO）。内置 KuihuaFish（Pikafish 改良版 + CC0 NNUE 神经网络），在后台 Web Worker 运算不卡画面。<br><strong>授权特别说明：</strong>与 TaiOne 其他 MIT 授权项目不同，本特级大师版因内置 Pikafish 衍生 WASM 引擎，整体采用 <strong>GNU GPL-3.0-or-later</strong> 授权（随附 NNUE 权重为 CC0 1.0 公众领域）。若需 MIT 授权版本，请改用轻量版“象棋”。",
+    "helpLevels": "<strong>六级特级大师 WASM 引擎：</strong>前五级（L1–L5）采用经校准的阶梯难度（初学入门～省市强豪），第 6 级解锁全火力 Pikafish WASM＋CC0 NNUE 模式（内置 KuihuaFish 单线程引擎在后台 Web Worker 运算，评估采用原生 MultiPV 与校准胜率）。实际搜索深度与棋力表现会随设备 CPU 性能、浏览器 WASM SIMD 支持与思考时间设置而异。<br><strong>授权特别说明：</strong>与 TaiOne 其他 MIT 授权项目不同，本特级大师版因内置 Pikafish 衍生 WASM 引擎，整体采用 <strong>GNU GPL-3.0-or-later</strong> 授权（随附 NNUE 权重为 CC0 1.0 公共领域）。若需 MIT 授权版本，请改用轻量版“象棋”。",
     "prefsTitle": "偏好设置",
     "soundLabel": "木头落子音效",
     "startupModeLabel": "下次启动默认难度",
@@ -923,7 +935,13 @@ const messages = {
     "pvpStartStandard": "标准开局",
     "pvpStartCurrent": "沿用当前盘面",
     "pvpStartFen": "粘贴 FEN 残局",
-    "shareExportTitle": "分享与导出"
+    "shareExportTitle": "分享与导出",
+    "studyGuessHint": "💡 提示",
+    "studyGuessHint1": "第 1 段提示：已标示起点棋子（纯命中 {hits}/{tries} · 提示 {hints} 次）",
+    "studyGuessHint2": "第 2 段提示：已显示正解箭头（纯命中 {hits}/{tries} · 提示 {hints} 次）",
+    "studyGuessHitHinted": "已依提示走对 {move}（纯命中 {hits}/{tries} · 提示 {hints} 次）",
+    "studyGuessDoneHints": "猜招完成！纯命中 {hits}/{tries}（{pct}%）· 提示 {hints} 次",
+    "studyGuessHintsSuffix": " · 提示 {hints} 次"
   },
   "ja": {
     "name": "日本語",
@@ -1003,7 +1021,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6段階グランドマスター WASM エンジン：</strong>初級〜省市強豪（L1–L5）の校正済み段階に加え、Lv.6 はフルパワーの Pikafish WASM＋CC0 NNUE モード（KuihuaFish をバックグラウンド Web Worker で実行、MultiPV WDL 評価対応）です。実際の探索深度と棋力は端末の CPU 性能、WebAssembly SIMD 対応、思考時間設定により異なります。<br><strong>ライセンス：</strong>GNU GPL-3.0-or-later（KuihuaFish WASM）・NNUE ネット：CC0 1.0 パブリックドメイン（他の MIT ライセンスの TaiOne アプリとは異なります）。",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -1231,7 +1249,13 @@ const messages = {
     "pvpStartStandard": "標準配置",
     "pvpStartCurrent": "現在の盤面から",
     "pvpStartFen": "FEN局面を貼り付け",
-    "shareExportTitle": "共有・書き出し"
+    "shareExportTitle": "共有・書き出し",
+    "studyGuessHint": "💡 ヒント",
+    "studyGuessHint1": "ヒント1：動かす駒を表示（純命中 {hits}/{tries} · ヒント {hints}回）",
+    "studyGuessHint2": "ヒント2：正解の手を表示（純命中 {hits}/{tries} · ヒント {hints}回）",
+    "studyGuessHitHinted": "ヒントありで {move}（純命中 {hits}/{tries} · ヒント {hints}回）",
+    "studyGuessDoneHints": "完了！純命中率：{hits}/{tries}（{pct}%）· ヒント {hints}回",
+    "studyGuessHintsSuffix": " · ヒント {hints}回"
   },
   "ko": {
     "name": "한국어",
@@ -1311,7 +1335,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6단계 그랜드마스터 WASM 엔진:</strong> 입문~마스터(L1–L5) 보정 단계와 함께 Lv.6는 풀파워 Pikafish WASM + CC0 NNUE 모드(백그라운드 Web Worker의 KuihuaFish, 네이티브 MultiPV WDL 평가)로 동작합니다. 실제 탐색 깊이와 기력은 기기 CPU 성능, WebAssembly SIMD 지원 여부 및 생각 시간 설정에 따라 달라집니다.<br><strong>라이선스:</strong> GNU GPL-3.0-or-later(KuihuaFish WASM) · NNUE: CC0 1.0 퍼블릭 도메인(다른 MIT 라이선스 TaiOne 앱과 다릅니다).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -1539,7 +1563,13 @@ const messages = {
     "pvpStartStandard": "표준 배치",
     "pvpStartCurrent": "현재 반면에 이어서",
     "pvpStartFen": "FEN 잔국 붙여넣기",
-    "shareExportTitle": "공유 및 내보내기"
+    "shareExportTitle": "공유 및 내보내기",
+    "studyGuessHint": "💡 힌트",
+    "studyGuessHint1": "힌트 1: 출발 기물 표시 (순수 적중 {hits}/{tries} · 힌트 {hints}회)",
+    "studyGuessHint2": "힌트 2: 정답 수 화살표 표시 (순수 적중 {hits}/{tries} · 힌트 {hints}회)",
+    "studyGuessHitHinted": "힌트로 {move} 착수 (순수 적중 {hits}/{tries} · 힌트 {hints}회)",
+    "studyGuessDoneHints": "완료! 순수 적중률: {hits}/{tries} ({pct}%) · 힌트 {hints}회",
+    "studyGuessHintsSuffix": " · 힌트 {hints}회"
   },
   "es": {
     "name": "Español",
@@ -1619,7 +1649,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 niveles WASM Gran Maestro:</strong> Niveles calibrados del 1 al 5, más el nivel 6 en modo completo Pikafish WASM + NNUE CC0 (KuihuaFish en Web Worker en segundo plano con evaluación MultiPV WDL). La profundidad de búsqueda y fuerza reales dependen de la CPU del dispositivo, el soporte WASM SIMD y el tiempo de reflexión.<br><strong>Licencia:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Dominio Público (a diferencia de otras apps MIT de TaiOne).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -1847,7 +1877,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 Pista",
+    "studyGuessHint1": "Pista 1: pieza de origen marcada (puros {hits}/{tries} · {hints} pistas)",
+    "studyGuessHint2": "Pista 2: jugada correcta mostrada (puros {hits}/{tries} · {hints} pistas)",
+    "studyGuessHitHinted": "Jugado {move} con pista (puros {hits}/{tries} · {hints} pistas)",
+    "studyGuessDoneHints": "¡Completado! Precisión pura: {hits}/{tries} ({pct}%) · {hints} pistas",
+    "studyGuessHintsSuffix": " · {hints} pistas"
   },
   "pt": {
     "name": "Português",
@@ -1927,7 +1963,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 níveis WASM Grande Mestre:</strong> Níveis calibrados L1–L5, além do Nível 6 em modo completo Pikafish WASM + NNUE CC0 (KuihuaFish em Web Worker em segundo plano com avaliação MultiPV WDL). A profundidade de busca e força reais variam conforme a CPU do dispositivo, suporte a WASM SIMD e tempo de análise.<br><strong>Licença:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Domínio Público (diferente de outros apps MIT da TaiOne).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -2155,7 +2191,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 Dica",
+    "studyGuessHint1": "Dica 1: peça de origem marcada (puros {hits}/{tries} · {hints} dicas)",
+    "studyGuessHint2": "Dica 2: lance correto exibido (puros {hits}/{tries} · {hints} dicas)",
+    "studyGuessHitHinted": "Jogou {move} com dica (puros {hits}/{tries} · {hints} dicas)",
+    "studyGuessDoneHints": "Concluído! Precisão pura: {hits}/{tries} ({pct}%) · {hints} dicas",
+    "studyGuessHintsSuffix": " · {hints} dicas"
   },
   "fr": {
     "name": "Français",
@@ -2235,7 +2277,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 niveaux WASM Grand Maître :</strong> Paliers calibrés L1–L5, plus le niveau 6 en mode plein potentiel Pikafish WASM + NNUE CC0 (KuihuaFish dans un Web Worker en arrière-plan, évaluation MultiPV WDL). La profondeur de recherche et la force réelles dépendent du CPU, du support WASM SIMD et du temps de réflexion.<br><strong>Licence :</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE : CC0 1.0 Domaine Public (contrairement aux autres apps TaiOne sous licence MIT).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -2463,7 +2505,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 Indice",
+    "studyGuessHint1": "Indice 1 : pièce de départ indiquée (purs {hits}/{tries} · {hints} indices)",
+    "studyGuessHint2": "Indice 2 : coup exact affiché (purs {hits}/{tries} · {hints} indices)",
+    "studyGuessHitHinted": "Joué {move} avec indice (purs {hits}/{tries} · {hints} indices)",
+    "studyGuessDoneHints": "Terminé ! Précision pure : {hits}/{tries} ({pct}%) · {hints} indices",
+    "studyGuessHintsSuffix": " · {hints} indices"
   },
   "de": {
     "name": "Deutsch",
@@ -2543,7 +2591,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 Großmeister-WASM-Stufen:</strong> Kalibrierte Stufen L1–L5 sowie Stufe 6 im Vollkraft-Modus mit Pikafish WASM + CC0 NNUE (KuihuaFish im Hintergrund-Web-Worker mit nativer MultiPV-WDL-Bewertung). Tatsächliche Suchtiefe und Spielstärke hängen von Geräte-CPU, WebAssembly-SIMD-Unterstützung und Denkzeit ab.<br><strong>Lizenz:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (anders als andere MIT-lizenzierte TaiOne-Apps).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -2771,7 +2819,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 Tipp",
+    "studyGuessHint1": "Tipp 1: Startfigur markiert (rein {hits}/{tries} · {hints} Tipps)",
+    "studyGuessHint2": "Tipp 2: Richtigen Zug gezeigt (rein {hits}/{tries} · {hints} Tipps)",
+    "studyGuessHitHinted": "{move} mit Tipp gespielt (rein {hits}/{tries} · {hints} Tipps)",
+    "studyGuessDoneHints": "Fertig! Reine Quote: {hits}/{tries} ({pct}%) · {hints} Tipps",
+    "studyGuessHintsSuffix": " · {hints} Tipps"
   },
   "it": {
     "name": "Italiano",
@@ -2851,7 +2905,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 livelli WASM Grande Maestro:</strong> Livelli calibrati L1–L5 più il livello 6 a piena potenza in modalità Pikafish WASM + NNUE CC0 (KuihuaFish in Web Worker in background con valutazione MultiPV WDL). Profondità di ricerca e forza effettive dipendono da CPU del dispositivo, supporto WASM SIMD e tempo di calcolo.<br><strong>Licenza:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Pubblico Dominio (diversamente dalle altre app TaiOne con licenza MIT).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -3079,7 +3133,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 Suggerimento",
+    "studyGuessHint1": "Suggerimento 1: pezzo iniziale evidenziato (puri {hits}/{tries} · {hints} aiuti)",
+    "studyGuessHint2": "Suggerimento 2: mossa corretta mostrata (puri {hits}/{tries} · {hints} aiuti)",
+    "studyGuessHitHinted": "Giocata {move} con aiuto (puri {hits}/{tries} · {hints} aiuti)",
+    "studyGuessDoneHints": "Completato! Precisione pura: {hits}/{tries} ({pct}%) · {hints} aiuti",
+    "studyGuessHintsSuffix": " · {hints} aiuti"
   },
   "ru": {
     "name": "Русский",
@@ -3159,7 +3219,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 уровней WASM Гроссмейстер:</strong> Калиброванные уровни L1–L5 и уровень 6 в режиме полной силы Pikafish WASM + CC0 NNUE (KuihuaFish в фоновом Web Worker с нативной оценкой MultiPV WDL). Фактическая глубина перебора и сила игры зависят от процессора устройства, поддержки WASM SIMD и времени на ход.<br><strong>Лицензия:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 общественное достояние (в отличие от других MIT-приложений TaiOne).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -3387,7 +3447,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 Подсказка",
+    "studyGuessHint1": "Подсказка 1: отмечена фигура (чисто {hits}/{tries} · подсказок {hints})",
+    "studyGuessHint2": "Подсказка 2: показан верный ход (чисто {hits}/{tries} · подсказок {hints})",
+    "studyGuessHitHinted": "Сделан ход {move} с подсказкой (чисто {hits}/{tries} · подсказок {hints})",
+    "studyGuessDoneHints": "Готово! Чистая точность: {hits}/{tries} ({pct}%) · подсказок {hints}",
+    "studyGuessHintsSuffix": " · подсказок {hints}"
   },
   "tr": {
     "name": "Türkçe",
@@ -3467,7 +3533,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 Büyükusta WASM Seviyesi:</strong> Kalibre edilmiş L1–L5 seviyelerine ek olarak 6. seviye tam güç Pikafish WASM + CC0 NNUE modu (arka plan Web Worker içinde KuihuaFish ve yerel MultiPV WDL değerlendirmesi). Gerçek arama derinliği ve oyun gücü cihaz CPU hızına, WASM SIMD desteğine ve düşünme süresine bağlıdır.<br><strong>Lisans:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Kamu Malı (diğer MIT lisanslı TaiOne uygulamalarından farklı olarak).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -3695,7 +3761,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 İpucu",
+    "studyGuessHint1": "İpucu 1: Başlangıç taşı işaretlendi (saf {hits}/{tries} · {hints} ipucu)",
+    "studyGuessHint2": "İpucu 2: Doğru hamle gösterildi (saf {hits}/{tries} · {hints} ipucu)",
+    "studyGuessHitHinted": "İpucuyla {move} oynandı (saf {hits}/{tries} · {hints} ipucu)",
+    "studyGuessDoneHints": "Tamamlandı! Saf isabet: {hits}/{tries} ({pct}%) · {hints} ipucu",
+    "studyGuessHintsSuffix": " · {hints} ipucu"
   },
   "ar": {
     "name": "العربية",
@@ -3775,7 +3847,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 مستويات WASM أستاذ كبير:</strong> مستويات معايرة من L1 إلى L5 بالإضافة إلى المستوى 6 بوضع Pikafish WASM + CC0 NNUE الكامل (محرك KuihuaFish في Web Worker بالخلفية مع تقييم MultiPV WDL). يعتمد عمق البحث والقوة الفعلية على معالج الجهاز ودعم WASM SIMD وزمن التفكير.<br><strong>الترخيص:</strong> GNU GPL-3.0-or-later ‏(KuihuaFish WASM) · شبكة NNUE:‏ CC0 1.0 ملكية عامة (بخلاف تطبيقات TaiOne الأخرى المرخصة بـ MIT).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -4003,7 +4075,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 تلميح",
+    "studyGuessHint1": "تلميح 1: تم تحديد قطعة البداية (إصابة صافية {hits}/{tries} · {hints} تلميحات)",
+    "studyGuessHint2": "تلميح 2: تم إظهار النقلة الصحيحة (إصابة صافية {hits}/{tries} · {hints} تلميحات)",
+    "studyGuessHitHinted": "تم لعب {move} بتلميح (إصابة صافية {hits}/{tries} · {hints} تلميحات)",
+    "studyGuessDoneHints": "اكتمل! الدقة الصافية: {hits}/{tries} ({pct}%) · {hints} تلميحات",
+    "studyGuessHintsSuffix": " · {hints} تلميحات"
   },
   "hi": {
     "name": "हिन्दी",
@@ -4083,7 +4161,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 ग्रैंडमास्टर WASM स्तर:</strong> अंशांकित L1–L5 स्तरों के साथ स्तर 6 पूर्ण-शक्ति Pikafish WASM + CC0 NNUE मोड (पृष्ठभूमि Web Worker में KuihuaFish, नेटिव MultiPV WDL मूल्यांकन सहित)। वास्तविक खोज गहराई और खेल क्षमता डिवाइस CPU गति, WASM SIMD समर्थन और सोचने के समय पर निर्भर करती है।<br><strong>लाइसेंस:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 पब्लिक डोमेन (अन्य MIT-लाइसेंस वाले TaiOne ऐप से भिन्न)।",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -4311,7 +4389,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 संकेत",
+    "studyGuessHint1": "संकेत 1: शुरुआती मोहरा चिह्नित (शुद्ध {hits}/{tries} · {hints} संकेत)",
+    "studyGuessHint2": "संकेत 2: सही चाल दिखाई गई (शुद्ध {hits}/{tries} · {hints} संकेत)",
+    "studyGuessHitHinted": "संकेत से {move} चली (शुद्ध {hits}/{tries} · {hints} संकेत)",
+    "studyGuessDoneHints": "पूर्ण! शुद्ध सटीकता: {hits}/{tries} ({pct}%) · {hints} संकेत",
+    "studyGuessHintsSuffix": " · {hints} संकेत"
   },
   "bn": {
     "name": "বাংলা",
@@ -4391,7 +4475,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>৬টি গ্র্যান্ডমাস্টার WASM স্তর:</strong> ক্যালিব্রেট করা L1–L5 স্তরের পাশাপাশি লেভেল ৬-এ পূর্ণ-শক্তির Pikafish WASM + CC0 NNUE মোড (ব্যাকগ্রাউন্ড Web Worker-এ KuihuaFish ও নেটিভ MultiPV WDL মূল্যায়ন)। প্রকৃত সার্চ গভীরতা ও খেলার শক্তি ডিভাইসের CPU গতি, WASM SIMD সমর্থন ও চিন্তার সময়ের উপর নির্ভর করে।<br><strong>লাইসেন্স:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 পাবলিক ডোমেইন (অন্যান্য MIT-লাইসেন্সযুক্ত TaiOne অ্যাপ থেকে ভিন্ন)।",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -4619,7 +4703,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 ইঙ্গিত",
+    "studyGuessHint1": "ইঙ্গিত ১: শুরুর গুটি চিহ্নিত (বিশুদ্ধ {hits}/{tries} · {hints} ইঙ্গিত)",
+    "studyGuessHint2": "ইঙ্গিত ২: সঠিক চাল দেখানো হয়েছে (বিশুদ্ধ {hits}/{tries} · {hints} ইঙ্গিত)",
+    "studyGuessHitHinted": "ইঙ্গিতে {move} খেলা হয়েছে (বিশুদ্ধ {hits}/{tries} · {hints} ইঙ্গিত)",
+    "studyGuessDoneHints": "সম্পন্ন! বিশুদ্ধ সঠিকতা: {hits}/{tries} ({pct}%) · {hints} ইঙ্গিত",
+    "studyGuessHintsSuffix": " · {hints} ইঙ্গিত"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -4699,7 +4789,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 Level WASM Grandmaster:</strong> Tingkat terkalibrasi L1–L5 plus Level 6 mode penuh Pikafish WASM + CC0 NNUE (KuihuaFish di Web Worker latar belakang dengan evaluasi MultiPV WDL). Kedalaman pencarian dan kekuatan nyata bergantung pada CPU perangkat, dukungan WASM SIMD, dan waktu berpikir.<br><strong>Lisensi:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Domain Publik (berbeda dari aplikasi TaiOne berlisensi MIT lainnya).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -4927,7 +5017,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 Petunjuk",
+    "studyGuessHint1": "Petunjuk 1: bidak asal ditandai (murni {hits}/{tries} · {hints} petunjuk)",
+    "studyGuessHint2": "Petunjuk 2: langkah benar ditampilkan (murni {hits}/{tries} · {hints} petunjuk)",
+    "studyGuessHitHinted": "Mainkan {move} dengan petunjuk (murni {hits}/{tries} · {hints} petunjuk)",
+    "studyGuessDoneHints": "Selesai! Akurasi murni: {hits}/{tries} ({pct}%) · {hints} petunjuk",
+    "studyGuessHintsSuffix": " · {hints} petunjuk"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -5007,7 +5103,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 cấp độ WASM Đại kiện tướng:</strong> Các mức đã hiệu chuẩn L1–L5 cùng Cấp 6 chế độ toàn lực Pikafish WASM + CC0 NNUE (KuihuaFish chạy nền trong Web Worker với đánh giá MultiPV WDL). Độ sâu tìm kiếm và sức cờ thực tế phụ thuộc vào tốc độ CPU thiết bị, hỗ trợ WASM SIMD và thời gian suy nghĩ.<br><strong>Giấy phép:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Phạm vi công cộng (khác với các ứng dụng TaiOne dùng giấy phép MIT).",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -5235,7 +5331,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 Gợi ý",
+    "studyGuessHint1": "Gợi ý 1: đã đánh dấu quân xuất phát (thuần {hits}/{tries} · {hints} gợi ý)",
+    "studyGuessHint2": "Gợi ý 2: đã hiện nước đúng (thuần {hits}/{tries} · {hints} gợi ý)",
+    "studyGuessHitHinted": "Đã đi {move} nhờ gợi ý (thuần {hits}/{tries} · {hints} gợi ý)",
+    "studyGuessDoneHints": "Hoàn tất! Tỷ lệ thuần: {hits}/{tries} ({pct}%) · {hints} gợi ý",
+    "studyGuessHintsSuffix": " · {hints} gợi ý"
   },
   "th": {
     "name": "ไทย",
@@ -5315,7 +5417,7 @@ const messages = {
     "urlConfirmEndgame": "This link opens endgame setup. Switching will pause your current game.",
     "helpPlay": "<strong>How to play:</strong> Tap your piece to lift it, then tap a marked point to move. Standard Xiangqi rules apply (blocking horse legs, elephant eyes, facing generals, checkmate and stalemate).",
     "helpTools": "<strong>Controls:</strong> Use <strong>Undo</strong> and <strong>Redo</strong> to step through moves, <strong>Swap</strong> to flip sides, <strong>Evaluate</strong> to show top moves with win-rate arrows (tap a piece to inspect only its moves), and <strong>Game</strong> for endgame setup or PGN/FEN.",
-    "helpLevels": "<strong>6 AI Levels:</strong> 1 Beginner · 2 Park Player · 3 Club Amateur · 4 Strong Player · 5 Master · 6 Grandmaster Max (best on desktop). Search adapts to your device speed.<br><strong>License:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 Public Domain (unlike other MIT-licensed TaiOne apps).",
+    "helpLevels": "<strong>6 ระดับปรมาจารย์ WASM:</strong> ระดับที่ปรับเทียบแล้ว L1–L5 พร้อมระดับ 6 โหมดเต็มกำลัง Pikafish WASM + CC0 NNUE (KuihuaFish ใน Web Worker เบื้องหลัง พร้อมประเมิน MultiPV WDL) ความลึกการค้นหาและความเก่งจริงขึ้นกับ CPU ของอุปกรณ์ การรองรับ WASM SIMD และเวลาคิดที่ตั้งไว้<br><strong>สัญญาอนุญาต:</strong> GNU GPL-3.0-or-later (KuihuaFish WASM) · NNUE: CC0 1.0 สาธารณสมบัติ (ต่างจากแอป TaiOne อื่นที่ใช้ MIT)",
     "prefsTitle": "Preferences",
     "soundLabel": "Wood piece sound",
     "startupModeLabel": "Next-launch default level",
@@ -5543,7 +5645,13 @@ const messages = {
     "pvpStartStandard": "Standard opening",
     "pvpStartCurrent": "Current board",
     "pvpStartFen": "Paste FEN endgame",
-    "shareExportTitle": "Share & Export"
+    "shareExportTitle": "Share & Export",
+    "studyGuessHint": "💡 คำใบ้",
+    "studyGuessHint1": "คำใบ้ 1: วงหมากต้นทางแล้ว (แม่นยำแท้ {hits}/{tries} · ใบ้ {hints} ครั้ง)",
+    "studyGuessHint2": "คำใบ้ 2: แสดงตาเดินที่ถูกต้องแล้ว (แม่นยำแท้ {hits}/{tries} · ใบ้ {hints} ครั้ง)",
+    "studyGuessHitHinted": "เดิน {move} ด้วยคำใบ้ (แม่นยำแท้ {hits}/{tries} · ใบ้ {hints} ครั้ง)",
+    "studyGuessDoneHints": "เสร็จสิ้น! แม่นยำแท้: {hits}/{tries} ({pct}%) · ใบ้ {hints} ครั้ง",
+    "studyGuessHintsSuffix": " · ใบ้ {hints} ครั้ง"
   }
 };
 

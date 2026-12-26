@@ -2,11 +2,18 @@
 
 > 家族共通規則與踩坑請見 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)；本專案專屬決策與坑點見 [KNOWLEDGE.md](./KNOWLEDGE.md)。
 
-## 目前狀態（v005）
+## 目前狀態（v006）
 - **授權**：**GNU GPL-3.0-or-later**（專案例外：內建 KuihuaFish 單執行緒 WASM + CC0 1.0 Xiangqi NNUE）。
 - **正式站**：`https://peterkuo.github.io/xiangqi-master/`（Repo：`peterkuo/xiangqi-master`）。
 - **歷史封存**：已封存 `v001`（`634faca`）與 `v003`（`ad6fe6a`）於 `history/`。
-- **本輪更新（v005 — 依 `docs/REVIEW.md` Top 3 旗艦打磨）**：
+- **本輪更新（v006 — 依共通規範提案 `R106` 進行全面體檢與修繕）**：
+  - **(1) 猜招防洩題＋兩段式提示**：進入猜招自動暫停並隱藏 AI 評估箭頭與 `#statusMeta` 勝率、鎖定 `#studyEvalBtn`（退出猜招／點擊「從這步開打」接手／切換別局時自動恢復先前評估狀態）；`.study-pills` 新增 `#studyGuessHintBtn`（「💡 提示」），第 1 下標示起點棋子虛線圈（`data-hint-stage="origin"`），第 2 下顯示正解虛線箭頭（`data-hint-stage="arrow"`），使用提示另計 `studyGuessHints` 次數且不計入純命中率 `hits/tries`（不灌水）。
+  - **(2) 內建歷史經典名局完整性**：已核對 `classics.js` 全數 100 局（15 古譜佈局與排局殘局、25 現代開局、30 殺法題、15 陷阱飛刀、15 殘局定式），皆屬佈局／開局／殺法／排局殘局而非中局截斷之真實實戰對局，且經 `XiangqiEngine` 驗證 100% 合法步與 30 題殺法全數紅勝終局（**原本已符合**，並已補入自動化測試守門）。
+  - **(3) 棋譜編號一致性與 (4) 誠實引擎棋力宣稱（18 語系＋README）**：核對棋譜晶片（`1. 炮二平五`…）、狀態列 `moveCount`（`第 {n} 手`）與名局列表步數單位（`步` / `moves`）一致且全 18 語系無 `Pure-JS` 殘留；移除 `README.md` 與 `locales.js`（`en`/`zh-TW`/`zh-CN`）中未換算的 `3000+ ELO` 宣稱，並清除其餘 15 語系殘留英文舊句（`"Search adapts to your device speed"`），統一改以全 18 語系誠實說明「Pikafish WASM + CC0 NNUE 全力模式（搜尋深度與表現依裝置 CPU、WASM SIMD 與思考時間而異）」。
+  - **(5) 新手友善預設難度 Lv.2**：調整 `config.js` 與 `app.js` 預設難度為 `2`（保留 `localStorage` 記住使用者上次選擇）。
+  - **自動化測試與離線單檔**：`tests/xiangqi-master.test.mjs` 新增 R106 5 大項目測試並重建 `offline.html`（v006）。
+  - **待同步提醒**：本輪修正尚未同步回上游 `../xiangqi`（單向同步方向仍應先將本輪與 v004/v005 通用 UI/安全修正吸收至 `../xiangqi` 再執行 `sync-ui.mjs`）。
+- **前輪更新（v005 — 依 `docs/REVIEW.md` Top 3 旗艦打磨）**：
   - **評估深度／載入態／紅方勝率現身狀態列**：`app.js` 新增 `formatEvalMeta()` 接線至 `#statusMeta`，開啟「◎ 評估」冷啟動時即時顯示 `NNUE 載入中…`，串流搜尋顯示 `NNUE d{depth}… · 紅方 {winPct}%`，完成後定格顯示 `NNUE d{depth} · 紅方 {winPct}%`（打譜模式同步顯示於步數旁，L6 特級大師思考時亦顯示 `NNUE 載入中…`）。
   - **主畫面 80/20 減重**：將低頻 `#language` 語系選單自頂欄 `.top-controls` 移入 `#helpDialog` `.prefs-box`；將原本於 `#playBar` 彈出且無標籤的 `#evalSelfSelect`／`#evalOpponentSelect` 移入 `#helpDialog` `.prefs-box` 並附上清楚文字標籤（`#evalOpponentSelect` 支援 `auto` 跟隨目前對手）；將 Siri 捷徑與自動化收合進 `<details id="shortcutsDetails">`。
   - **凸顯特級大師 NNUE、分享收斂與死碼清理**：`#levelSelect` 第 6 級明確標示 `★ 6. 特級大師 (NNUE)`；將原雙層彈窗 `#qrDialog` 併入 `#notationDialog` 內嵌 `#inlineQrPanel` 並強化主分享按鈕視覺層級；對弈模式新增桌面單鍵快捷鍵 `Z`（悔棋）／`Y`（重做）／`E`（開關評估）；修正 `renderBoardPngFile()` 頁尾文字色碼對齊 `--muted`（`#5f584d`）；清除 `app.js` 未接線死綁定（`startupModeSelect`、`saveStartupBtn`、`evalToggleBtn`、`evalOpponentPrefSelect`、`pvpAssistCapSelect`、`pvpMidCap`）與 `style.css` 廢棄的 `.hold-confirm-btn`／`.eval-mini-sel` 規則。
@@ -33,7 +40,8 @@ node tools/preview.mjs 4174
 ```
 
 ## 已驗收項目
-- `node --test tools/verify.mjs tests/xiangqi-master.test.mjs`：**19/19 PASS**（含 L1–L5 輕量 AI、KuihuaFish WASM + NNUE L6/MultiPV/searchmoves、18 語系、`offline.html` 完整性與 `history/v003.html` 隔離驗證）。
+- `node --test tools/verify.mjs tests/xiangqi-master.test.mjs`：**23/23 PASS**（含 R106 Lv.2 預設與記憶、100 局名局庫 100% 合法步＋殺法紅勝終局驗證、18 語系與 README 誠實引擎宣稱無 ELO/Pure-JS、猜招防洩題＋兩段式提示結構、L1–L5 輕量 AI、KuihuaFish WASM + NNUE L6/MultiPV/searchmoves、18 語系、`offline.html` 完整性與 `history/v003.html` 隔離驗證）。
 - `node C:\projects\webApp\webapp-kit\tools\stability-lint.mjs xiangqi-master`：**0 error(s), 0 warn(s)**。
 - `node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs xiangqi-master`：**5/5 gates PASS**。
-- `webApps` 公開清單留待協調者統一批次同步（已於本輪更新至 `v005`）。
+- 無頭瀏覽器（Edge CDP）實測 R106 互動流程：驗證首次預設 Lv.2 與重整記憶、猜招自動暫停／隱藏 NNUE 評估並鎖定評估鈕、兩段式提示（起點虛線圈→正解虛線箭頭）與純命中率不灌水、退出猜招／從這步開打／切換名局自動恢復評估，以及手機 `390×844` 0px 水平溢出。
+- 本輪修改已於本機完成驗收並重建 `offline.html`（v006），已獲使用者授權 `git & gh` 提交、推送至 `origin/main` 並投遞 `directory-queue` 同步公開清單。
