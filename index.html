@@ -68,7 +68,6 @@
           <option value="flip" data-text="pvpOrientFlip">Auto-flip (phone)</option>
         </select>
         <button id="pvpRulesBtn" type="button" class="mini-pill" hidden data-text="pvpRulesBtn">Rules</button>
-        <select id="language" aria-label="Language"></select>
         <button id="quickShareBtn" type="button" aria-label="Share" title="Share" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7 7-7 7"/><path d="M21 12H10a7 7 0 0 0-7 7v1"/></svg></button>
         <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
@@ -79,7 +78,7 @@
       <div class="status-right">
         <button id="resumeAiBtn" type="button" class="mini-pill" hidden data-text="resumeAiFromHere">▶ Let AI move</button>
         <button id="backToStudyBtn" type="button" class="mini-pill" hidden data-text="backToStudy">↩ Back to study</button>
-        <span id="statusMeta" dir="ltr"></span>
+        <span id="statusMeta" dir="auto"></span>
       </div>
     </div>
 
@@ -135,8 +134,6 @@
           <span class="btn-icon" aria-hidden="true">◎</span>
           <span class="btn-label" data-text="evaluate">Evaluate</span>
         </button>
-        <select id="evalSelfSelect" class="eval-mini-sel" aria-label="Assume my strength"></select>
-        <select id="evalOpponentSelect" class="eval-mini-sel" aria-label="Assume opponent"></select>
       </div>
       <div id="bottomEndSlot" class="end-slot">
         <button id="newGameQuickBtn" type="button" aria-haspopup="dialog">
@@ -225,6 +222,10 @@
 
     <section class="help-group prefs-box">
       <h3 data-text="prefsTitle">Preferences</h3>
+      <div class="pref-row">
+        <span data-text="language">Language</span>
+        <select id="language" aria-label="Language"></select>
+      </div>
       <label class="toggle-row">
         <span data-text="soundLabel">Wood piece sound</span>
         <input id="soundToggle" type="checkbox" checked>
@@ -237,20 +238,30 @@
           <option value="ultra" data-text="evalUltra">Maximum (~6.5s)</option>
         </select>
       </div>
+      <div class="pref-row">
+        <span data-text="evalSelfLabel">Assume my strength</span>
+        <select id="evalSelfSelect" aria-label="Assume my strength"></select>
+      </div>
+      <div class="pref-row">
+        <span data-text="evalOppLabel">Assume opponent</span>
+        <select id="evalOpponentSelect" aria-label="Assume opponent"></select>
+      </div>
     </section>
 
-    <section class="help-group">
-      <h3 data-text="shortcutsTitle">Shortcuts &amp; Automation</h3>
-      <p data-html="shortcutsUrlHelp"></p>
-      <div class="btn-row">
-        <button id="copySettingsUrlBtn" type="button" class="small-btn" data-text="copySettingsUrl">Copy current settings URL</button>
+    <details id="shortcutsDetails" class="help-details">
+      <summary data-text="shortcutsTitle">Shortcuts &amp; Automation</summary>
+      <div class="help-details-body">
+        <p data-html="shortcutsUrlHelp"></p>
+        <div class="btn-row">
+          <button id="copySettingsUrlBtn" type="button" class="small-btn" data-text="copySettingsUrl">Copy current settings URL</button>
+        </div>
+        <p id="copyUrlStatus" class="inline-status" role="status"></p>
+        <p data-html="siriStep1"></p>
+        <p data-html="siriStep2"></p>
+        <p data-html="siriStep3"></p>
+        <p class="muted" data-text="siriLocalNote"></p>
       </div>
-      <p id="copyUrlStatus" class="inline-status" role="status"></p>
-      <p data-html="siriStep1"></p>
-      <p data-html="siriStep2"></p>
-      <p data-html="siriStep3"></p>
-      <p class="muted" data-text="siriLocalNote"></p>
-    </section>
+    </details>
 
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
@@ -283,7 +294,7 @@
     </footer>
   </dialog>
 
-  <!-- Dedicated New Game Dialog (Hold-to-confirm when game in progress) -->
+  <!-- Dedicated New Game Dialog -->
   <dialog id="newGameDialog" aria-labelledby="newGameDialogTitle">
     <form method="dialog" class="dialog-head">
       <h2 id="newGameDialogTitle" data-text="newGameShort">New game</h2>
@@ -363,22 +374,26 @@
       <div id="exportShareGroup">
         <p class="export-group-title" data-text="exportGroupPos">Current position (play from here)</p>
         <div class="export-grid">
-          <button id="shareEndgameBtn" type="button" class="export-card export-card-wide">
+          <button id="shareEndgameBtn" type="button" class="export-card export-card-wide export-card-primary">
             <strong data-text="shareEndgame">Share endgame</strong>
             <span data-text="shareEndgameDesc">Share board image + link for a friend to play</span>
-          </button>
-          <button id="showQrBtn" type="button" class="export-card">
-            <strong data-text="showQr">QR Code</strong>
-            <span data-text="showQrDesc">Scan face-to-face to open this position</span>
           </button>
           <button id="copyShareUrlBtn" type="button" class="export-card">
             <strong data-text="copyEndgameUrl">Copy endgame link</strong>
             <span data-text="copyEndgameUrlDesc">Link only — opens at this exact board</span>
           </button>
+          <button id="showQrBtn" type="button" class="export-card" aria-expanded="false" aria-controls="inlineQrPanel">
+            <strong data-text="showQr">QR Code</strong>
+            <span data-text="showQrDesc">Scan face-to-face to open this position</span>
+          </button>
           <button id="copyStudyUrlBtn" type="button" class="export-card export-card-wide">
             <strong data-text="copyStudyUrl">Copy study link</strong>
             <span data-text="copyStudyUrlDesc">Opens a step-by-step replay from move 1</span>
           </button>
+        </div>
+        <div id="inlineQrPanel" class="qr-panel" hidden>
+          <div id="qrBox" class="qr-box"></div>
+          <p class="muted" data-text="qrCaption">Scan to open this exact position on another phone or tablet.</p>
         </div>
       </div>
       <div id="exportNotationGroup">
@@ -428,18 +443,6 @@
         </button>
       </div>
       <p id="importStatus" class="inline-status" role="status"></p>
-    </div>
-  </dialog>
-
-  <!-- Endgame QR Code Popup Dialog -->
-  <dialog id="qrDialog" aria-labelledby="qrDialogTitle">
-    <form method="dialog" class="dialog-head">
-      <h2 id="qrDialogTitle" data-text="showQr">QR Code</h2>
-      <button type="submit" class="icon-close" aria-label="Close">×</button>
-    </form>
-    <div class="qr-panel qr-dialog-body">
-      <div id="qrBox" class="qr-box"></div>
-      <p class="muted" data-text="qrCaption">Scan to open this exact position on another phone or tablet.</p>
     </div>
   </dialog>
 

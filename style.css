@@ -157,11 +157,11 @@ button, select, #offline, .file-btn {
 select {
   font-size: 0.88rem;
   padding-inline: 8px;
-  max-width: 9.5rem;
+  max-width: 12rem;
 }
 
-#language {
-  max-width: 6.4rem;
+.prefs-box select {
+  max-width: 11.5rem;
 }
 
 button:active, .file-btn:active {
@@ -223,6 +223,16 @@ button:disabled {
 #statusMeta {
   font-size: 0.82rem;
   white-space: nowrap;
+}
+
+#statusMeta.is-eval-running {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#statusMeta.is-eval-ready {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 .status-right {
@@ -686,50 +696,6 @@ p { margin: 0.35rem 0; }
   display: contents;
 }
 
-.eval-mini-sel {
-  display: none;
-  min-width: 0;
-  width: 100%;
-  min-height: 34px;
-  padding: 2px 6px;
-  border-radius: 10px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  color: var(--ink);
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-align: center;
-}
-
-.eval-mini-sel.is-red {
-  color: var(--red);
-  border-color: rgba(181, 43, 39, 0.36);
-}
-
-.eval-mini-sel.is-black {
-  color: var(--black-piece);
-  border-color: rgba(34, 37, 40, 0.3);
-}
-
-@media (max-width: 719px), (orientation: portrait) {
-  .action-bar.eval-open .eval-mini-sel:not([hidden]) {
-    display: block;
-    order: 10;
-  }
-
-  .action-bar.eval-open .eval-slot.is-pair #evalSelfSelect {
-    grid-column: 1 / -1;
-  }
-
-  .action-bar.eval-open .eval-slot.is-triple #evalSelfSelect {
-    grid-column: 1 / span 3;
-  }
-
-  .action-bar.eval-open .eval-slot.is-triple #evalOpponentSelect {
-    grid-column: 4 / span 3;
-  }
-}
-
 /* Move history log (portrait: single-row horizontal scroll; landscape: vertical scroll) */
 .move-log {
   display: flex;
@@ -781,34 +747,6 @@ p { margin: 0.35rem 0; }
 .move-chip.active .cap-tag {
   background: rgba(255, 255, 255, 0.24);
   color: #fff;
-}
-
-/* Hold-to-confirm button */
-.hold-confirm-btn {
-  position: relative;
-  overflow: hidden;
-  user-select: none;
-  -webkit-user-select: none;
-  touch-action: none;
-}
-
-.hold-fill {
-  position: absolute;
-  inset: 0;
-  width: 0%;
-  background: #b52b27;
-  transition: width 0.12s ease-out;
-  pointer-events: none;
-}
-
-.hold-confirm-btn.is-holding .hold-fill {
-  width: 100%;
-  transition: width 0.65s linear;
-}
-
-.hold-label {
-  position: relative;
-  z-index: 1;
 }
 
 /* Top-layer toast confirmation (anchored near the clicked button, floats above modals) */
@@ -1015,6 +953,26 @@ p { margin: 0.35rem 0; }
   grid-column: 1 / -1;
 }
 
+.export-card-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.export-card-primary strong {
+  color: var(--accent-ink);
+}
+
+.export-card-primary span {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.export-card-primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  filter: brightness(1.06);
+}
+
 .export-pair-card {
   display: flex;
   flex-direction: column;
@@ -1099,14 +1057,6 @@ p { margin: 0.35rem 0; }
 
 .qr-panel[hidden] { display: none; }
 
-#qrDialog {
-  max-width: 340px;
-}
-
-.qr-dialog-body {
-  margin-top: 4px;
-}
-
 .qr-box {
   width: min(240px, 70vw);
   aspect-ratio: 1;
@@ -1178,6 +1128,25 @@ textarea {
   margin-bottom: 14px;
   line-height: 1.55;
   font-size: 0.93rem;
+}
+
+.help-details {
+  margin-block: 0.85rem;
+  border-block: 1px solid var(--line);
+  line-height: 1.55;
+  font-size: 0.92rem;
+}
+
+.help-details summary {
+  display: list-item;
+  padding-block: 12px;
+  min-height: var(--tap-min);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.help-details-body {
+  padding-bottom: 10px;
 }
 
 .prefs-box {
@@ -1308,14 +1277,9 @@ pre {
     margin-inline-start: 0;
   }
   #levelSelect {
-    flex: 1.4 1 0;
+    flex: 1 1 0;
     min-width: 0;
     max-width: none;
-  }
-  #language {
-    flex: 0.85 1 0;
-    min-width: 0;
-    max-width: 92px;
   }
   .status-bar {
     grid-column: 2;
@@ -1388,32 +1352,12 @@ pre {
     background: var(--surface);
     overflow: hidden;
   }
-  .eval-slot.is-pair {
-    grid-template-columns: 1fr 1.25fr;
-  }
-  .eval-slot.is-triple {
-    grid-template-columns: auto 1fr 1fr;
-  }
-  .eval-slot.is-single {
-    grid-template-columns: 1fr;
-  }
   .eval-slot #evalBtn {
     justify-content: center;
     padding: 8px 8px;
     gap: 6px;
     border: 0;
     border-radius: 0;
-  }
-  .action-bar .eval-slot .eval-mini-sel:not([hidden]) {
-    display: block;
-    min-height: 44px;
-    border: 0;
-    border-inline-start: 1px solid var(--line);
-    border-radius: 0;
-    font-size: 0.84rem;
-    padding: 2px 6px;
-    order: 0;
-    grid-column: auto;
   }
   .end-slot {
     display: grid;
