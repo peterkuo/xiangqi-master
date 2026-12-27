@@ -2,11 +2,16 @@
 
 > 家族共通規則與踩坑請見 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)；本專案專屬決策與坑點見 [KNOWLEDGE.md](./KNOWLEDGE.md)。
 
-## 目前狀態（v006）
+## 目前狀態（v007）
 - **授權**：**GNU GPL-3.0-or-later**（專案例外：內建 KuihuaFish 單執行緒 WASM + CC0 1.0 Xiangqi NNUE）。
 - **正式站**：`https://peterkuo.github.io/xiangqi-master/`（Repo：`peterkuo/xiangqi-master`）。
 - **歷史封存**：已封存 `v001`（`634faca`）與 `v003`（`ad6fe6a`）於 `history/`。
-- **本輪更新（v006 — 依共通規範提案 `R106` 進行全面體檢與修繕）**：
+- **本輪更新（v007 — Wave 2 對齊 `TWO-PLAYER-GAME-SPEC.md` v2＋`R163` 護眼配色，原地保留 Pikafish/NNUE 引擎與 R106 修正）**：
+  - **手機 `390×844` 5 層 Flex 直列**：重構直向 `main` 為 Flex（`.topbar` 單行 `≤ 52px`、窄螢幕隱藏版本號與模式徽章、`.status-bar` 單行 `28px`、`.board-stage` 移至 `#moveLog` 上方且 `flex: 0 0 auto`、`#moveLog` 獨佔彈性區、`#playBar button` 硬鎖 `46–56px`），橫向維持左欄滿版棋盤＋右欄 `18.5rem` Grid（`#evalBar` 垂直 `12px` 細條置於棋盤左緣）；同步補 `.menu-stack`/`.newgame-opts` `grid-template-columns: minmax(0, 1fr)` 清除 `R170` lint 警告。
+  - **`R163` 護眼背景與功能區配色**：於「？」偏好設定新增 6 組校準色票（暖米白／羊皮紙／豆沙綠／霧藍冷灰／書房深茶木／深夜炭墨）與自訂 `<input type="color">`（WCAG 相對亮度推導 `--surface`/`--btn`/`--line`/`--ink`/`--red` 及語意徽章），持久化至 `prefs`、深色同步微降棋盤亮度濾鏡，並附 18 語系 `evalBasisNote` 說明。
+  - **`v2` 體驗升級（保留 `ai.js`/`vendor/` 零更動）**：新增 `#evalBar` 細長勝率條與 `#evalBtn`/`#studyEvalBtn` 脈衝思考圓點、`#reviewStrip` 賽後手動掃描 3 大失誤覆盤（序列呼叫 WASM 評估、繪製迷你勝率曲線並寫入本機 `mistakes` 錯題本）、`boardSvg` 雙模式指標拖曳（觸控上偏 `30px`＋`touch-action: none`）、猜招 `±3%` 好手同認＋錯題記錄、分享挑戰題 `#challenge=1`（不破梗進猜招，沿用 `studyEvalPausedByGuess`）及線上認輸 3 秒二次確認（`R099`）。
+  - **18 語系與離線單檔**：補齊 19 個 v2＋R163 語系鍵（18 語系全通過無禁詞測試），重建 `offline.html`（v007）。
+- **前輪更新（v006 — 依共通規範提案 `R106` 進行全面體檢與修繕）**：
   - **(1) 猜招防洩題＋兩段式提示**：進入猜招自動暫停並隱藏 AI 評估箭頭與 `#statusMeta` 勝率、鎖定 `#studyEvalBtn`（退出猜招／點擊「從這步開打」接手／切換別局時自動恢復先前評估狀態）；`.study-pills` 新增 `#studyGuessHintBtn`（「💡 提示」），第 1 下標示起點棋子虛線圈（`data-hint-stage="origin"`），第 2 下顯示正解虛線箭頭（`data-hint-stage="arrow"`），使用提示另計 `studyGuessHints` 次數且不計入純命中率 `hits/tries`（不灌水）。
   - **(2) 內建歷史經典名局完整性**：已核對 `classics.js` 全數 100 局（15 古譜佈局與排局殘局、25 現代開局、30 殺法題、15 陷阱飛刀、15 殘局定式），皆屬佈局／開局／殺法／排局殘局而非中局截斷之真實實戰對局，且經 `XiangqiEngine` 驗證 100% 合法步與 30 題殺法全數紅勝終局（**原本已符合**，並已補入自動化測試守門）。
   - **(3) 棋譜編號一致性與 (4) 誠實引擎棋力宣稱（18 語系＋README）**：核對棋譜晶片（`1. 炮二平五`…）、狀態列 `moveCount`（`第 {n} 手`）與名局列表步數單位（`步` / `moves`）一致且全 18 語系無 `Pure-JS` 殘留；移除 `README.md` 與 `locales.js`（`en`/`zh-TW`/`zh-CN`）中未換算的 `3000+ ELO` 宣稱，並清除其餘 15 語系殘留英文舊句（`"Search adapts to your device speed"`），統一改以全 18 語系誠實說明「Pikafish WASM + CC0 NNUE 全力模式（搜尋深度與表現依裝置 CPU、WASM SIMD 與思考時間而異）」。
