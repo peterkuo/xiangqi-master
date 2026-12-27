@@ -332,7 +332,11 @@ const messages = {
     "cat_mistakes": "Mistakes",
     "mistakesEmpty": "No saved mistakes yet.",
     "pvpResignConfirm": "Tap again to resign",
-    "evalBarLabel": "Red win rate {pct}%"
+    "evalBarLabel": "Red win rate {pct}%",
+    "winPerpetual": "You win (Opponent perpetual check)",
+    "losePerpetual": "AI wins (Perpetual check foul)",
+    "redWinsPerpetual": "Red wins (Black perpetual check)",
+    "blackWinsPerpetual": "Black wins (Red perpetual check)"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -665,7 +669,11 @@ const messages = {
     "cat_mistakes": "我的錯題本",
     "mistakesEmpty": "尚無錯題紀錄。",
     "pvpResignConfirm": "再按一次確認認輸",
-    "evalBarLabel": "紅方勝率 {pct}%"
+    "evalBarLabel": "紅方勝率 {pct}%",
+    "winPerpetual": "你獲勝（對手長將判負）",
+    "losePerpetual": "電腦獲勝（我方長將判負）",
+    "redWinsPerpetual": "紅方獲勝（黑方長將判負）",
+    "blackWinsPerpetual": "黑方獲勝（紅方長將判負）"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -998,7 +1006,11 @@ const messages = {
     "cat_mistakes": "我的错题本",
     "mistakesEmpty": "暂无错题记录。",
     "pvpResignConfirm": "再按一次确认认输",
-    "evalBarLabel": "红方胜率 {pct}%"
+    "evalBarLabel": "红方胜率 {pct}%",
+    "winPerpetual": "你获胜（对手长将判负）",
+    "losePerpetual": "电脑获胜（我方长将判负）",
+    "redWinsPerpetual": "红方获胜（黑方长将判负）",
+    "blackWinsPerpetual": "黑方获胜（红方长将判负）"
   },
   "ja": {
     "name": "日本語",
@@ -1331,7 +1343,11 @@ const messages = {
     "cat_mistakes": "ミス集",
     "mistakesEmpty": "保存されたミスはまだありません。",
     "pvpResignConfirm": "もう一度押して投了",
-    "evalBarLabel": "紅の勝率 {pct}%"
+    "evalBarLabel": "紅の勝率 {pct}%",
+    "winPerpetual": "あなたの勝ち（相手の連続王手反則）",
+    "losePerpetual": "AIの勝ち（連続王手の反則）",
+    "redWinsPerpetual": "紅の勝ち（黒の連続王手反則）",
+    "blackWinsPerpetual": "黒の勝ち（紅の連続王手反則）"
   },
   "ko": {
     "name": "한국어",
@@ -1664,7 +1680,11 @@ const messages = {
     "cat_mistakes": "오답 노트",
     "mistakesEmpty": "저장된 실수가 없습니다.",
     "pvpResignConfirm": "다시 눌러 기권 확인",
-    "evalBarLabel": "홍 승률 {pct}%"
+    "evalBarLabel": "홍 승률 {pct}%",
+    "winPerpetual": "승리 (상대 연속 장군 반칙패)",
+    "losePerpetual": "AI 승리 (연속 장군 반칙패)",
+    "redWinsPerpetual": "홍 승리 (흑 연속 장군 반칙패)",
+    "blackWinsPerpetual": "흑 승리 (홍 연속 장군 반칙패)"
   },
   "es": {
     "name": "Español",
@@ -1997,7 +2017,11 @@ const messages = {
     "cat_mistakes": "Errores",
     "mistakesEmpty": "Aún no hay errores guardados.",
     "pvpResignConfirm": "Pulsa otra vez para rendirte",
-    "evalBarLabel": "Victoria de Rojas {pct}%"
+    "evalBarLabel": "Victoria de Rojas {pct}%",
+    "winPerpetual": "Ganas (jaque perpetuo del rival)",
+    "losePerpetual": "Gana la IA (falta por jaque perpetuo)",
+    "redWinsPerpetual": "Ganan Rojas (jaque perpetuo de Negras)",
+    "blackWinsPerpetual": "Ganan Negras (jaque perpetuo de Rojas)"
   },
   "pt": {
     "name": "Português",
@@ -2330,7 +2354,11 @@ const messages = {
     "cat_mistakes": "Erros",
     "mistakesEmpty": "Ainda não há erros salvos.",
     "pvpResignConfirm": "Toque novamente para desistir",
-    "evalBarLabel": "Vitória das Vermelhas {pct}%"
+    "evalBarLabel": "Vitória das Vermelhas {pct}%",
+    "winPerpetual": "Você venceu (xeque perpétuo do rival)",
+    "losePerpetual": "IA venceu (falta por xeque perpétuo)",
+    "redWinsPerpetual": "Vermelhas vencem (xeque perpétuo das Pretas)",
+    "blackWinsPerpetual": "Pretas vencem (xeque perpétuo das Vermelhas)"
   },
   "fr": {
     "name": "Français",
@@ -2663,7 +2691,11 @@ const messages = {
     "cat_mistakes": "Erreurs",
     "mistakesEmpty": "Aucune erreur enregistrée.",
     "pvpResignConfirm": "Appuyez encore pour abandonner",
-    "evalBarLabel": "Victoire des Rouges {pct}%"
+    "evalBarLabel": "Victoire des Rouges {pct}%",
+    "winPerpetual": "Victoire (échec perpétuel adverse)",
+    "losePerpetual": "L’IA gagne (faute d’échec perpétuel)",
+    "redWinsPerpetual": "Les Rouges gagnent (échec perpétuel des Noirs)",
+    "blackWinsPerpetual": "Les Noirs gagnent (échec perpétuel des Rouges)"
   },
   "de": {
     "name": "Deutsch",
@@ -2996,7 +3028,11 @@ const messages = {
     "cat_mistakes": "Fehlerbuch",
     "mistakesEmpty": "Noch keine Fehler gespeichert.",
     "pvpResignConfirm": "Zum Aufgeben erneut tippen",
-    "evalBarLabel": "Rot-Siegquote {pct}%"
+    "evalBarLabel": "Rot-Siegquote {pct}%",
+    "winPerpetual": "Du gewinnst (Dauerschach des Gegners)",
+    "losePerpetual": "KI gewinnt (Regelverstoß Dauerschach)",
+    "redWinsPerpetual": "Rot gewinnt (Dauerschach von Schwarz)",
+    "blackWinsPerpetual": "Schwarz gewinnt (Dauerschach von Rot)"
   },
   "it": {
     "name": "Italiano",
@@ -3329,7 +3365,11 @@ const messages = {
     "cat_mistakes": "Errori",
     "mistakesEmpty": "Nessun errore salvato.",
     "pvpResignConfirm": "Tocca di nuovo per abbandonare",
-    "evalBarLabel": "Vittoria Rossi {pct}%"
+    "evalBarLabel": "Vittoria Rossi {pct}%",
+    "winPerpetual": "Hai vinto (scacco perpetuo avversario)",
+    "losePerpetual": "Vince l’IA (fallo per scacco perpetuo)",
+    "redWinsPerpetual": "Vincono i Rossi (scacco perpetuo dei Neri)",
+    "blackWinsPerpetual": "Vincono i Neri (scacco perpetuo dei Rossi)"
   },
   "ru": {
     "name": "Русский",
@@ -3662,7 +3702,11 @@ const messages = {
     "cat_mistakes": "Ошибки",
     "mistakesEmpty": "Сохранённых ошибок пока нет.",
     "pvpResignConfirm": "Нажмите ещё раз для сдачи",
-    "evalBarLabel": "Шанс Красных {pct}%"
+    "evalBarLabel": "Шанс Красных {pct}%",
+    "winPerpetual": "Вы победили (вечный шах соперника)",
+    "losePerpetual": "Победил ИИ (нарушение: вечный шах)",
+    "redWinsPerpetual": "Красные победили (вечный шах чёрных)",
+    "blackWinsPerpetual": "Чёрные победили (вечный шах красных)"
   },
   "tr": {
     "name": "Türkçe",
@@ -3995,7 +4039,11 @@ const messages = {
     "cat_mistakes": "Hatalarım",
     "mistakesEmpty": "Henüz kayıtlı hata yok.",
     "pvpResignConfirm": "Terk etmek için tekrar dokun",
-    "evalBarLabel": "Kırmızı kazanma {pct}%"
+    "evalBarLabel": "Kırmızı kazanma {pct}%",
+    "winPerpetual": "Kazandın (rakibin sürekli şah ihlali)",
+    "losePerpetual": "YZ kazandı (sürekli şah ihlali)",
+    "redWinsPerpetual": "Kırmızı kazandı (Siyah sürekli şah ihlali)",
+    "blackWinsPerpetual": "Siyah kazandı (Kırmızı sürekli şah ihlali)"
   },
   "ar": {
     "name": "العربية",
@@ -4328,7 +4376,11 @@ const messages = {
     "cat_mistakes": "أخطائي",
     "mistakesEmpty": "لا توجد أخطاء محفوظة بعد.",
     "pvpResignConfirm": "اضغط مجدداً للاستسلام",
-    "evalBarLabel": "احتمال فوز الأحمر {pct}%"
+    "evalBarLabel": "احتمال فوز الأحمر {pct}%",
+    "winPerpetual": "فزت (كش متكرر غير قانوني من الخصم)",
+    "losePerpetual": "فاز الذكاء الاصطناعي (مخالفة كش متكرر)",
+    "redWinsPerpetual": "فاز الأحمر (كش متكرر من الأسود)",
+    "blackWinsPerpetual": "فاز الأسود (كش متكرر من الأحمر)"
   },
   "hi": {
     "name": "हिन्दी",
@@ -4661,7 +4713,11 @@ const messages = {
     "cat_mistakes": "गलती पुस्तिका",
     "mistakesEmpty": "अभी कोई सहेजी गई गलती नहीं।",
     "pvpResignConfirm": "हार मानने के लिए फिर दबाएँ",
-    "evalBarLabel": "लाल जीत दर {pct}%"
+    "evalBarLabel": "लाल जीत दर {pct}%",
+    "winPerpetual": "आप जीते (विरोधी का निरंतर शह फाउल)",
+    "losePerpetual": "AI जीता (निरंतर शह का नियम उल्लंघन)",
+    "redWinsPerpetual": "लाल जीता (काले का निरंतर शह फाउल)",
+    "blackWinsPerpetual": "काला जीता (लाल का निरंतर शह फाउल)"
   },
   "bn": {
     "name": "বাংলা",
@@ -4994,7 +5050,11 @@ const messages = {
     "cat_mistakes": "ভুলের খাতা",
     "mistakesEmpty": "এখনো কোনো ভুল সংরক্ষিত নেই।",
     "pvpResignConfirm": "হার মানতে আবার ট্যাপ করুন",
-    "evalBarLabel": "লাল জয়ের হার {pct}%"
+    "evalBarLabel": "লাল জয়ের হার {pct}%",
+    "winPerpetual": "আপনি জিতেছেন (প্রতিপক্ষের টানা কিস্তি ফাউল)",
+    "losePerpetual": "AI জিতেছে (টানা কিস্তির নিয়ম ভঙ্গ)",
+    "redWinsPerpetual": "লাল জিতেছে (কালোর টানা কিস্তি ফাউল)",
+    "blackWinsPerpetual": "কালো জিতেছে (লালের টানা কিস্তি ফাউল)"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -5327,7 +5387,11 @@ const messages = {
     "cat_mistakes": "Kesalahan",
     "mistakesEmpty": "Belum ada kesalahan tersimpan.",
     "pvpResignConfirm": "Ketuk lagi untuk menyerah",
-    "evalBarLabel": "Peluang menang Merah {pct}%"
+    "evalBarLabel": "Peluang menang Merah {pct}%",
+    "winPerpetual": "Anda menang (lawan skak terus-menerus)",
+    "losePerpetual": "AI menang (pelanggaran skak terus-menerus)",
+    "redWinsPerpetual": "Merah menang (Hitam skak terus-menerus)",
+    "blackWinsPerpetual": "Hitam menang (Merah skak terus-menerus)"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -5660,7 +5724,11 @@ const messages = {
     "cat_mistakes": "Sổ lỗi sai",
     "mistakesEmpty": "Chưa có lỗi sai nào được lưu.",
     "pvpResignConfirm": "Nhấn lần nữa để chịu thua",
-    "evalBarLabel": "Tỷ lệ thắng Đỏ {pct}%"
+    "evalBarLabel": "Tỷ lệ thắng Đỏ {pct}%",
+    "winPerpetual": "Bạn thắng (đối thủ chiếu dai xử thua)",
+    "losePerpetual": "AI thắng (phạm luật chiếu dai)",
+    "redWinsPerpetual": "Đỏ thắng (Đen chiếu dai xử thua)",
+    "blackWinsPerpetual": "Đen thắng (Đỏ chiếu dai xử thua)"
   },
   "th": {
     "name": "ไทย",
@@ -5993,7 +6061,11 @@ const messages = {
     "cat_mistakes": "สมุดจุดพลาด",
     "mistakesEmpty": "ยังไม่มีจุดพลาดที่บันทึกไว้",
     "pvpResignConfirm": "แตะอีกครั้งเพื่อยอมแพ้",
-    "evalBarLabel": "โอกาสชนะฝ่ายแดง {pct}%"
+    "evalBarLabel": "โอกาสชนะฝ่ายแดง {pct}%",
+    "winPerpetual": "คุณชนะ (ฝ่ายตรงข้ามรุกซ้ำผิดกติกา)",
+    "losePerpetual": "AI ชนะ (ผิดกติการุกซ้ำ)",
+    "redWinsPerpetual": "แดงชนะ (ดำรุกซ้ำผิดกติกา)",
+    "blackWinsPerpetual": "ดำชนะ (แดงรุกซ้ำผิดกติกา)"
   }
 };
 

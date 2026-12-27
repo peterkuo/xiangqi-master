@@ -2,11 +2,15 @@
 
 > 家族共通規則與踩坑請見 [TWO-PLAYER-GAME-SPEC.md](../../webapp-kit/docs/TWO-PLAYER-GAME-SPEC.md)；本專案專屬決策與坑點見 [KNOWLEDGE.md](./KNOWLEDGE.md)。
 
-## 目前狀態（v007）
+## 目前狀態（v008）
 - **授權**：**GNU GPL-3.0-or-later**（專案例外：內建 KuihuaFish 單執行緒 WASM + CC0 1.0 Xiangqi NNUE）。
 - **正式站**：`https://peterkuo.github.io/xiangqi-master/`（Repo：`peterkuo/xiangqi-master`）。
 - **歷史封存**：已封存 `v001`（`634faca`）與 `v003`（`ad6fe6a`）於 `history/`。
-- **本輪更新（v007 — Wave 2 對齊 `TWO-PLAYER-GAME-SPEC.md` v2＋`R163` 護眼配色，原地保留 Pikafish/NNUE 引擎與 R106 修正）**：
+- **本輪更新（v008，2026-12-27 — 長將不變作負規則與 AI 避長將修正，同步修繕上游 `../xiangqi` v010）**：
+  - **規則引擎（`engine.js`）**：`getGameStatus()` 新增 `historyChecks` 參數，當局面第 3 次重複時回溯兩輪循環，單方連續將軍直接判「長將判負」（`reason: 'perpetualCheck'`, `winner: 應將方`）；雙方互將或一般重複維持判和棋。
+  - **雙引擎避長將**：`lite-ai.js`（L1–L5）將造成第 3 次重複之將軍步於根節點與搜尋樹改判敗局分（不再給 `0` 和棋分）；`ai.js`（L6 與 MultiPV 評估）改送完整 `position fen <startFen> moves ...` 讓 KuihuaFish（Pikafish WASM）原生識別歷史重複與象棋長將判負規則。
+  - **UI、18 語系與驗收**：`app.js` 同步追蹤 `historyChecks` 與傳遞 `startFen`/`historyMoves`，18 語系補齊 `winPerpetual`/`losePerpetual`/`redWinsPerpetual`/`blackWinsPerpetual`，重建 `offline.html`（v008），通過 24/24 測試（含 L4 與 L6 WASM 避長將回歸）、`stability-lint` 0 error 與 `stability-smoke` 8/8 gates。
+- **前輪更新（v007 — Wave 2 對齊 `TWO-PLAYER-GAME-SPEC.md` v2＋`R163` 護眼配色，原地保留 Pikafish/NNUE 引擎與 R106 修正）**：
   - **手機 `390×844` 5 層 Flex 直列**：重構直向 `main` 為 Flex（`.topbar` 單行 `≤ 52px`、窄螢幕隱藏版本號與模式徽章、`.status-bar` 單行 `28px`、`.board-stage` 移至 `#moveLog` 上方且 `flex: 0 0 auto`、`#moveLog` 獨佔彈性區、`#playBar button` 硬鎖 `46–56px`），橫向維持左欄滿版棋盤＋右欄 `18.5rem` Grid（`#evalBar` 垂直 `12px` 細條置於棋盤左緣）；同步補 `.menu-stack`/`.newgame-opts` `grid-template-columns: minmax(0, 1fr)` 清除 `R170` lint 警告。
   - **`R163` 護眼背景與功能區配色**：於「？」偏好設定新增 6 組校準色票（暖米白／羊皮紙／豆沙綠／霧藍冷灰／書房深茶木／深夜炭墨）與自訂 `<input type="color">`（WCAG 相對亮度推導 `--surface`/`--btn`/`--line`/`--ink`/`--red` 及語意徽章），持久化至 `prefs`、深色同步微降棋盤亮度濾鏡，並附 18 語系 `evalBasisNote` 說明。
   - **`v2` 體驗升級（保留 `ai.js`/`vendor/` 零更動）**：新增 `#evalBar` 細長勝率條與 `#evalBtn`/`#studyEvalBtn` 脈衝思考圓點、`#reviewStrip` 賽後手動掃描 3 大失誤覆盤（序列呼叫 WASM 評估、繪製迷你勝率曲線並寫入本機 `mistakes` 錯題本）、`boardSvg` 雙模式指標拖曳（觸控上偏 `30px`＋`touch-action: none`）、猜招 `±3%` 好手同認＋錯題記錄、分享挑戰題 `#challenge=1`（不破梗進猜招，沿用 `studyEvalPausedByGuess`）及線上認輸 3 秒二次確認（`R099`）。

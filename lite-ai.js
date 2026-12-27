@@ -443,8 +443,9 @@ const XiangqiLiteAI = (() => {
       const cap = E.applyMoveInPlace(board, m);
       let score;
 
-      if (ply > 0 && st.historyCounts && (st.historyCounts.get(E.positionKey(board, E.opposite(side))) || 0) >= 2) {
-        score = 0;
+      const nextSide = E.opposite(side);
+      if (ply > 0 && st.historyCounts && (st.historyCounts.get(E.positionKey(board, nextSide)) || 0) >= 2) {
+        score = E.isInCheck(board, nextSide) ? (-MATE_SCORE + ply + 1) : 0;
         sawRepetition = true;
       } else if (i === 0) {
         // Full window on Principal Variation move
@@ -547,13 +548,16 @@ const XiangqiLiteAI = (() => {
       for (let i = 0; i < ordered.length; i++) {
         const m = ordered[i];
         const cap = E.applyMoveInPlace(workBoard, m);
+        const nextSide = E.opposite(side);
         let score;
-        if (i === 0 || needExactRoot) {
-          score = -negamax(workBoard, E.opposite(side), depth - 1, -MATE_SCORE * 2, MATE_SCORE * 2, 1, true, st);
+        if (historyCounts && (historyCounts.get(E.positionKey(workBoard, nextSide)) || 0) >= 2) {
+          score = E.isInCheck(workBoard, nextSide) ? (-MATE_SCORE + 1) : 0;
+        } else if (i === 0 || needExactRoot) {
+          score = -negamax(workBoard, nextSide, depth - 1, -MATE_SCORE * 2, MATE_SCORE * 2, 1, true, st);
         } else {
-          score = -negamax(workBoard, E.opposite(side), depth - 1, -alpha - 1, -alpha, 1, true, st);
+          score = -negamax(workBoard, nextSide, depth - 1, -alpha - 1, -alpha, 1, true, st);
           if (!st.aborted && score > alpha) {
-            score = -negamax(workBoard, E.opposite(side), depth - 1, -beta, -alpha, 1, true, st);
+            score = -negamax(workBoard, nextSide, depth - 1, -beta, -alpha, 1, true, st);
           }
         }
         E.undoMoveInPlace(workBoard, m, cap);
@@ -673,7 +677,10 @@ const XiangqiLiteAI = (() => {
     let ranked = [];
     for (const m of orderMoves(targets.slice(), 0, 0, st)) {
       const cap = E.applyMoveInPlace(workBoard, m);
-      const score = -negamax(workBoard, E.opposite(side), 0, -MATE_SCORE * 2, MATE_SCORE * 2, 1, false, st);
+      const nextSide = E.opposite(side);
+      const score = (st.historyCounts && (st.historyCounts.get(E.positionKey(workBoard, nextSide)) || 0) >= 2)
+        ? (E.isInCheck(workBoard, nextSide) ? (-MATE_SCORE + 1) : 0)
+        : -negamax(workBoard, nextSide, 0, -MATE_SCORE * 2, MATE_SCORE * 2, 1, false, st);
       E.undoMoveInPlace(workBoard, m, cap);
       ranked.push({ move: m, score, winPct: scoreToWinPct(score) });
     }
@@ -695,13 +702,16 @@ const XiangqiLiteAI = (() => {
       for (let i = 0; i < pool.length; i++) {
         const item = pool[i];
         const cap = E.applyMoveInPlace(workBoard, item.move);
+        const nextSide = E.opposite(side);
         // Once we have `limit` exact scores, prune clearly inferior moves faster with a safe margin
         let alphaBound = -MATE_SCORE * 2;
         if (iter.length >= limit) {
           const sortedSoFar = iter.map(x => x.score).sort((a, b) => b - a);
           alphaBound = sortedSoFar[limit - 1] - 60;
         }
-        const score = -negamax(workBoard, E.opposite(side), depth - 1, -MATE_SCORE * 2, -alphaBound, 1, true, st);
+        const score = (st.historyCounts && (st.historyCounts.get(E.positionKey(workBoard, nextSide)) || 0) >= 2)
+          ? (E.isInCheck(workBoard, nextSide) ? (-MATE_SCORE + 1) : 0)
+          : -negamax(workBoard, nextSide, depth - 1, -MATE_SCORE * 2, -alphaBound, 1, true, st);
         E.undoMoveInPlace(workBoard, item.move, cap);
         if (st.aborted) break;
         iter.push({ move: item.move, score, winPct: scoreToWinPct(score) });

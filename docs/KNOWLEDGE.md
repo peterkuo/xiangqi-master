@@ -44,6 +44,7 @@
 
 ## 📥 第四層：近期討論收件區（待壓縮）
 
+- `2026-12-27`｜**長將不變作負規則與 AI 避長將修正（v008，同步上游 `../xiangqi` v010）**：依使用者實戰截圖回報，修正象棋單方長將 3 次重複誤判和棋問題（選項 A 標準規則）：`engine.js` 以 `historyChecks` 回溯兩輪循環判 `perpetualCheck`（長將方判負，雙方互將或一般重複維持判和）；`lite-ai.js`（L1–L5）將長將第 3 次重複判為敗局分、`ai.js`（L6＋評估）改傳 `position fen <startFen> moves ...` 啟用 Pikafish 原生重複／長將規則；補齊 18 語系長將勝敗文案與 L4/L6 回歸測試。
 - `2026-12-26`｜**R106 全面體檢修繕（v006）**：
   - 預設難度由 Lv.4 下調為新手友善 Lv.2（`config.js` `defaultLevel: 2`，保留 `localStorage` 記憶）；
   - 猜招新增防洩題鎖定（`studyEvalPausedByGuess` 暫停並隱藏 AI 評估與 `#statusMeta` 勝率、鎖定 `#studyEvalBtn`，於退出猜招／從這步開打／換局時自動恢復）與兩段式「💡 提示」（起點虛線圈 `origin` → 正解虛線箭頭 `arrow`，另計 `studyGuessHints` 不灌水純命中率）；

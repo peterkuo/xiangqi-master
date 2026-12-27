@@ -219,7 +219,7 @@ const XiangqiAI = (() => {
   }
 
   // Serialized UCI search runner so overlapping UI requests cleanly `stop` the prior search first.
-  function runUciSearch({ fen, multiPv, depth, timeMs, searchMoves, signal, onInfo }) {
+  function runUciSearch({ fen, startFen = null, historyMoves = null, multiPv, depth, timeMs, searchMoves, signal, onInfo }) {
     const prev = activeJob;
     if (prev && prev.cancel) prev.cancel();
 
@@ -266,7 +266,11 @@ const XiangqiAI = (() => {
         }, 25);
 
         engine.send(`setoption name MultiPV value ${multiPv}`);
-        engine.send(`position fen ${fen}`);
+        if (startFen && Array.isArray(historyMoves) && historyMoves.length > 0) {
+          engine.send(`position fen ${startFen} moves ${historyMoves.join(' ')}`);
+        } else {
+          engine.send(`position fen ${fen}`);
+        }
         const goParts = ['go'];
         // In Pikafish/Stockfish UCI, pass either movetime OR depth (not both together)
         if (timeMs > 0 && depth <= 0) goParts.push('movetime', String(timeMs));
@@ -307,6 +311,8 @@ const XiangqiAI = (() => {
 
     const bestUcci = await runUciSearch({
       fen,
+      startFen: options.startFen || null,
+      historyMoves: options.historyMoves || null,
       multiPv: cfg.multiPv,
       depth: cfg.depth,
       timeMs: options.timeMs || cfg.timeMs,
@@ -377,6 +383,8 @@ const XiangqiAI = (() => {
 
     await runUciSearch({
       fen,
+      startFen: options.startFen || null,
+      historyMoves: options.historyMoves || null,
       multiPv: limit,
       depth: targetDepth,
       timeMs: options.timeMs || profile.timeMs,

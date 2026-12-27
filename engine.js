@@ -312,7 +312,7 @@ const XiangqiEngine = (() => {
     return true;
   }
 
-  function getGameStatus(board, turn, halfmove = 0, historyKeys = null) {
+  function getGameStatus(board, turn, halfmove = 0, historyKeys = null, historyChecks = null) {
     const legal = generateLegalMoves(board, turn);
     const inCheck = isInCheck(board, turn);
     if (legal.length === 0) {
@@ -331,9 +331,42 @@ const XiangqiEngine = (() => {
     }
     if (historyKeys) {
       const key = positionKey(board, turn);
-      let count = 0;
-      for (const k of historyKeys) if (k === key) count++;
-      if (count >= 3) return { over: true, winner: null, reason: 'repetition', inCheck };
+      const indices = [];
+      for (let i = 0; i < historyKeys.length; i++) {
+        if (historyKeys[i] === key) indices.push(i);
+      }
+      if (indices.length >= 3) {
+        // Xiangqi perpetual check rule: unilateral perpetual check across 2 consecutive cycles loses.
+        if (Array.isArray(historyChecks) && historyChecks.length === historyKeys.length) {
+          const lastIdx = indices[indices.length - 1];
+          const cycleStart = indices[indices.length - 3];
+          let lastMoverAllCheck = false;
+          let turnAllCheck = false;
+          let lastMoverCount = 0;
+          let turnCount = 0;
+          if (lastIdx > cycleStart) {
+            lastMoverAllCheck = true;
+            turnAllCheck = true;
+            for (let p = cycleStart + 1; p <= lastIdx; p++) {
+              const byLastMover = ((lastIdx - p) % 2) === 0;
+              if (byLastMover) {
+                lastMoverCount++;
+                if (!historyChecks[p]) lastMoverAllCheck = false;
+              } else {
+                turnCount++;
+                if (!historyChecks[p]) turnAllCheck = false;
+              }
+            }
+          }
+          if (lastMoverCount > 0 && lastMoverAllCheck && !turnAllCheck) {
+            return { over: true, winner: turn, reason: 'perpetualCheck', inCheck };
+          }
+          if (turnCount > 0 && turnAllCheck && !lastMoverAllCheck) {
+            return { over: true, winner: opposite(turn), reason: 'perpetualCheck', inCheck };
+          }
+        }
+        return { over: true, winner: null, reason: 'repetition', inCheck };
+      }
     }
     return { over: false, winner: null, reason: null, inCheck };
   }

@@ -125,3 +125,66 @@ test('R106 (1): guess mode anti-spoiler guards and two-stage hint markup/wiring 
   assert.match(appSrc, /'data-hint-stage': 'origin'/);
   assert.match(appSrc, /'data-hint-stage': 'arrow'/);
 });
+
+test('Xiangqi perpetual check (長將判負) loses on 3rd repetition while quiet repetition draws and AI avoids perpetual check', async () => {
+  const startFen = '4k4/9/9/9/R8/9/9/9/9/2rK5 w - - 0 1';
+  const st = E.parseFen(startFen);
+  const board = st.board.slice();
+  let turn = st.turn;
+  const keys = [E.positionKey(board, turn)];
+  const checks = [E.isInCheck(board, turn)];
+  assert.equal(checks[0], true);
+
+  const cycle = ['d0d1', 'c0c1', 'd1d0', 'c1c0', 'd0d1', 'c0c1', 'd1d0', 'c1c0'];
+  for (let i = 0; i < cycle.length; i++) {
+    const m = E.ucciToMove(board, turn, cycle[i]);
+    assert.ok(m, 'Legal move ' + cycle[i]);
+    E.applyMoveInPlace(board, m);
+    turn = E.opposite(turn);
+    keys.push(E.positionKey(board, turn));
+    checks.push(E.isInCheck(board, turn));
+    const status = E.getGameStatus(board, turn, 0, keys, checks);
+    if (i < cycle.length - 1) {
+      assert.equal(status.over, false);
+    } else {
+      assert.equal(status.over, true);
+      assert.equal(status.reason, 'perpetualCheck');
+      assert.equal(status.winner, 'w', 'Black perpetually checked so Red must win');
+    }
+  }
+
+  const quietSt = E.parseFen('3k5/9/9/9/9/9/9/9/9/R3K4 w - - 0 1');
+  const qb = quietSt.board.slice();
+  let qt = quietSt.turn;
+  const qKeys = [E.positionKey(qb, qt)];
+  const qChecks = [E.isInCheck(qb, qt)];
+  for (const ucci of ['a0a1', 'd9d8', 'a1a0', 'd8d9', 'a0a1', 'd9d8', 'a1a0', 'd8d9']) {
+    const m = E.ucciToMove(qb, qt, ucci);
+    E.applyMoveInPlace(qb, m);
+    qt = E.opposite(qt);
+    qKeys.push(E.positionKey(qb, qt));
+    qChecks.push(E.isInCheck(qb, qt));
+  }
+  const qStatus = E.getGameStatus(qb, qt, 0, qKeys, qChecks);
+  assert.equal(qStatus.over, true);
+  assert.equal(qStatus.reason, 'repetition');
+  assert.equal(qStatus.winner, null);
+
+  // L4 (lite-ai) must refuse perpetual-check suicide
+  const preSt = E.parseFen('4k4/9/9/9/R8/9/9/9/2r6/3K5 b - - 0 1');
+  const repeatedKey = E.positionKey(E.parseFen(startFen).board, 'w');
+  const counts = new Map([[repeatedKey, 2]]);
+  const aiRes = await AI.chooseMoveAsync(preSt.board, 'b', 4, { disableBook: true, historyCounts: counts, timeMs: 250 });
+  assert.ok(aiRes && aiRes.move);
+  assert.notEqual(E.moveToUcci(aiRes.move), 'c1c0', 'L4 AI must avoid losing by perpetual check');
+
+  // L6 (KuihuaFish WASM) with full move history must also refuse perpetual check
+  const l6Res = await AI.chooseMoveAsync(preSt.board, 'b', 6, {
+    startFen,
+    historyMoves: ['d0d1', 'c0c1', 'd1d0', 'c1c0', 'd0d1', 'c0c1', 'd1d0'],
+    timeMs: 300
+  });
+  assert.ok(l6Res && l6Res.move);
+  assert.notEqual(E.moveToUcci(l6Res.move), 'c1c0', 'L6 WASM AI must avoid losing by perpetual check');
+  await AI.shutdown();
+});
